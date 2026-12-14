@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container;
+  }
+}
+
+/* Charcoal High-Contrast theme override when selected in Settings */
+html[data-theme='charcoal_high'] body {
+  background-color: #07090f;
+}
+
+html[data-theme='charcoal_high'] .theme-surface-card {
+  background-color: rgba(20, 23, 32, 0.96);
+  border-color: #363b4b;
+}
+
+/* Compact density spacing helper */
+html[data-density='compact'] .density-main {
+  padding: 16px;
+  gap: 16px;
+}
+
+@keyframes scanSweep {
+  0% {
+    top: 2%;
+    opacity: 0.85;
+  }
+  50% {
+    top: 94%;
+    opacity: 1;
+  }
+  100% {
+    top: 2%;
+    opacity: 0.85;
+  }
+}
+
+.scan-line {
+  animation: scanSweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none !important;
+    top: 50%;
+  }
+}
+
+/* Custom subtle scrollbars matching dark navy surface tokens */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2c303d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #434655;
+}

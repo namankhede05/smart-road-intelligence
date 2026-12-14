@@ -1,0 +1,985 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Detection Studio — Smart Road Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'background': '#0F131D',
+        'on-background': '#DFE2F1',
+        'surface': '#0F131D',
+        'surface-dim': '#0A0E18',
+        'surface-bright': '#353944',
+        'surface-container-lowest': '#0A0E18',
+        'surface-container-low': '#171B26',
+        'surface-container': '#1C1F2A',
+        'surface-container-high': '#262A35',
+        'surface-container-highest': '#313540',
+        'on-surface': '#DFE2F1',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#2C303D',
+        'inverse-surface': '#DFE2F1',
+        'inverse-on-surface': '#2C303B',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scanSweep {
+      0% { top: 0%; opacity: 0.9; }
+      50% { top: 92%; opacity: 1; }
+      100% { top: 0%; opacity: 0.9; }
+    }
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .animate-enter { animation: fadeSlideUp 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-delay-1 { animation-delay: 50ms; }
+    .animate-delay-2 { animation-delay: 100ms; }
+    .scan-line { animation: scanSweep 1.6s ease-in-out infinite; }
+    .skeleton-bar { animation: skeletonPulse 1.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .scan-line, .skeleton-bar { animation: none !important; }
+    }
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-brand-text { display: none; }
+    .sidebar-collapsed { width: 72px; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex bg-surface-dim relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-primary-container/10 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-secondary/5 blur-3xl"></div>
+    </div>
+
+    <!-- Tablet/Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-scrim/60 backdrop-blur-sm z-20 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-surface-container-low/95 backdrop-blur-md border-r border-outline-variant flex-col justify-between z-30 transition-[width,transform] duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-outline-variant">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19L9 5H15L20 19" stroke="#4CD7F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 7V10M12 13V17" stroke="#B4C5FF" stroke-width="1.75" stroke-linecap="round"></path>
+                <circle cx="12" cy="12" r="2.2" fill="#2563EB" stroke="#4CD7F6" stroke-width="1.2"></circle>
+              </svg>
+            </div>
+            <div class="sidebar-brand-text flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Smart Road</span>
+              <span class="font-mono text-mono-sm text-secondary truncate" data-design-text-token="mono-sm">Intelligence · v8</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-sm flex flex-col gap-gutter-xs mt-gutter-sm">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../ai-detection-studio/AIDetectionStudio.html" aria-current="page" class="group relative flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container/20 text-on-primary-container border border-primary/30 transition-[transform,background-color,border-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radar</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">AI Detection Studio</span>
+          </a>
+          <a href="../detection-history/DetectionHistory.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">history</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Detection History</span>
+          </a>
+          <a href="../road-analytics/RoadAnalytics.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Road Analytics</span>
+          </a>
+          <a href="../location-reports/LocationReports.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">location_on</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Location Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label rounded bg-surface-container/90 border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">MODEL ENGINE</span>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">YOLOv8m</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Inference GPU · Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col z-10">
+      <!-- Top Navbar -->
+      <header class="h-16 sticky top-0 z-20 bg-surface-container-low/80 backdrop-blur-md border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs text-body-sm text-outline min-w-0">
+            <span class="hidden sm:inline truncate" data-design-text-token="body-sm">Smart Road Intelligence</span>
+            <span class="hidden sm:inline" aria-hidden="true">/</span>
+            <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">AI Detection Studio</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hidden md:flex relative items-center w-56 xl:w-64">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search detections, roads..." aria-label="Search detections or roads" class="w-full rounded bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant pl-9 pr-gutter-sm py-1.5 font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+          </div>
+
+          <!-- Interactive Backend API Connection Indicator (GET /health) -->
+          <div class="relative">
+            <button id="api-status-btn" type="button" aria-expanded="false" aria-controls="api-status-popover" data-api-state="disconnected" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+              <span id="api-dot" class="w-2 h-2 rounded-full bg-outline shrink-0" aria-hidden="true"></span>
+              <span id="api-status-text" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">API Disconnected · Demo</span>
+              <span class="material-symbols-outlined text-[14px] text-outline" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="api-status-popover" hidden class="absolute right-0 mt-2 w-72 rounded-md bg-surface-container border border-outline-variant p-gutter-md shadow-xl z-40 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GET /health</span>
+                <span id="api-popover-tag" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Offline</span>
+              </div>
+              <p id="api-popover-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No FastAPI backend connected. Using sample preview mode.</p>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+                <span class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">Preview Connection State</span>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <button type="button" data-set-api="connected" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-success hover:border-success/50">Connected</button>
+                  <button type="button" data-set-api="loading" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-secondary hover:border-secondary/50">Loading</button>
+                  <button type="button" data-set-api="disconnected" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-on-surface-variant hover:border-outline">Disconnected</button>
+                  <button type="button" data-set-api="error" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-error hover:border-error/50">Error</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw53-s72WQ0N6Vw8g6e4GdjOiG_7OuLJ1h291of33aPKYsOvOFlbQAohJ1qYXltGUR03-ZCS58Frjl9nDdiq0pRUFU8mbfhxU-PcKO1QNrifs33FkVEkC2TqLOkoLh4ALJNzfYYWq4VFWTCR6MC3rLbAIkn8wEr5RdbfQf6OL3JrKLUc1FjpvyBYiXClhWGbLuVf9k2A0HrT_HCrBr8XmFiUZilw9rm_ATmTxIY01Vba1AjNTC3JuUvQ" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-secondary/40">
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Elena Vance</span>
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Lead Road Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Studio Content -->
+      <main class="flex-1 p-gutter-md sm:p-gutter-lg xl:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Studio Header & State Controls -->
+        <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md animate-enter">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">AI Detection Studio</h1>
+              <span id="studio-mode-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span id="studio-mode-label">SAMPLE DATA</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Upload a JPG, JPEG, or PNG road image for YOLOv8 pothole detection via <span class="font-mono text-mono-sm text-secondary">POST /detect</span> and <span class="font-mono text-mono-sm text-secondary">POST /detect_with_visualization</span>.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- State Preview Controls -->
+            <div class="inline-flex flex-wrap rounded bg-surface-container border border-outline-variant p-1 gap-1" role="group" aria-label="Preview studio state">
+              <button type="button" data-studio-state="sample" class="studio-state-btn px-2 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Sample</button>
+              <button type="button" data-studio-state="empty" class="studio-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Empty</button>
+              <button type="button" data-studio-state="loading" class="studio-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Loading</button>
+              <button type="button" data-studio-state="success" class="studio-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Success</button>
+              <button type="button" data-studio-state="error" class="studio-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Error</button>
+            </div>
+            <button id="clear-all-btn" type="button" title="Reset studio and clear active image" class="px-gutter-sm py-gutter-sm rounded bg-surface-container text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-on-surface hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+              Clear All
+            </button>
+            <button id="analyze-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" title="Run YOLOv8 pothole detection on the loaded image" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/25 hover:bg-primary-container/90 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-[transform,background-color] duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Analyze Image</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Upload Validation Error Alert -->
+        <div id="upload-error" hidden role="alert" class="rounded-md bg-error-container/50 border border-error/40 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">error</span>
+            <span id="upload-error-msg" class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">Unsupported file format. Please upload a JPG, JPEG, or PNG image under 25 MB.</span>
+          </div>
+          <button id="dismiss-upload-error" type="button" aria-label="Dismiss error" class="text-on-error-container hover:opacity-80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Smart Image Upload Zone + Active Image Preview & Scanning -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch animate-enter animate-delay-1">
+          <!-- Drag-and-Drop Upload Zone (5 cols) -->
+          <div id="drop-zone" class="lg:col-span-5 rounded-md bg-surface-container/90 backdrop-blur-md border border-dashed border-secondary/50 p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <div class="w-14 h-14 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">cloud_upload</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Drop road image here</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dashcam, drone, or street-level inspection frames</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <label for="file-upload" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-lg border border-outline-variant hover:border-secondary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-lg">Browse Image</span>
+                <input id="file-upload" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="sr-only">
+              </label>
+              <button id="load-sample-btn" type="button" class="px-gutter-sm py-gutter-sm rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-on-surface hover:border-secondary/40 transition-colors duration-state-change">
+                Load Sample Image
+              </button>
+            </div>
+            <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Supported: JPG, JPEG, PNG · Max 25 MB</span>
+          </div>
+
+          <!-- Active Image Preview + Animated AI Scanning Experience (7 cols) -->
+          <div class="lg:col-span-7 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">image</span>
+                <span id="preview-filename" class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">cam04_frame_8821.jpg</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span id="preview-meta" class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">1920 × 1080 · 2.40 MB</span>
+                <label for="file-upload" class="cursor-pointer font-label text-label-sm text-secondary hover:underline">Replace Image</label>
+                <button id="remove-image-btn" type="button" class="font-label text-label-sm text-outline hover:text-error transition-colors duration-state-change">Remove Image</button>
+              </div>
+            </header>
+
+            <div class="relative rounded overflow-hidden border border-outline-variant bg-surface-container-lowest h-64 flex items-center justify-center">
+              <img id="studio-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Road surface preview ready for YOLOv8 analysis" class="w-full h-full object-cover">
+
+              <!-- Empty Preview Placeholder -->
+              <div id="preview-empty" hidden class="flex flex-col items-center justify-center text-center p-gutter-lg gap-gutter-xs">
+                <span class="material-symbols-outlined text-[32px] text-outline" aria-hidden="true">hide_image</span>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No road image loaded</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Drop a JPG, JPEG, or PNG frame or click Browse Image to begin.</p>
+              </div>
+
+              <!-- Premium Animated Scanning Overlay -->
+              <div id="scan-overlay" hidden class="absolute inset-0 bg-surface-dim/80 backdrop-blur-[2px] flex flex-col items-center justify-center gap-gutter-sm px-gutter-lg">
+                <div class="scan-line absolute left-0 right-0 h-0.5 bg-secondary shadow-[0_0_14px_#4CD7F6]"></div>
+                <!-- Circular Progress Indicator -->
+                <div class="relative w-14 h-14 flex items-center justify-center">
+                  <svg class="w-14 h-14 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="20" fill="none" stroke="#2C303D" stroke-width="3.5"></circle>
+                    <circle id="scan-ring" cx="24" cy="24" r="20" fill="none" stroke="#4CD7F6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" style="transition: stroke-dashoffset 220ms ease-out;"></circle>
+                  </svg>
+                  <span id="scan-pct" class="absolute font-mono text-mono-sm text-secondary tabular-nums">0%</span>
+                </div>
+                <span id="scan-status-msg" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-secondary/50 font-mono text-mono-md text-on-surface">Initializing YOLOv8 model...</span>
+                <button id="cancel-scan-btn" type="button" class="px-gutter-sm py-1 rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-error hover:border-error/50 transition-colors duration-state-change">
+                  Cancel Analysis
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detection Results Panel (4 Summary Cards + Expandable Detection List) -->
+        <section id="result-section" class="flex flex-col gap-gutter-md animate-enter animate-delay-2">
+          <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Detection Results</h2>
+                <span id="results-status-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">SAMPLE DATA</span>
+              </div>
+              <span id="results-model-info" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Model: YOLOv8m · Conf ≥ 0.65</span>
+            </header>
+
+            <!-- Loading Skeleton State -->
+            <div id="results-loading" hidden class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+              <div class="h-20 rounded bg-surface-container-high skeleton-bar"></div>
+              <div class="h-20 rounded bg-surface-container-high skeleton-bar"></div>
+              <div class="h-20 rounded bg-surface-container-high skeleton-bar"></div>
+              <div class="h-20 rounded bg-surface-container-high skeleton-bar"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="results-empty" hidden class="rounded bg-surface-container-low border border-dashed border-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[28px] text-outline" aria-hidden="true">analytics</span>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No Detection Results Yet</p>
+              <p class="font-body text-body-sm text-on-surface-variant max-w-md" data-design-text-token="body-sm">Upload a road image and click Analyze Image to inspect YOLOv8 bounding boxes and confidence metrics.</p>
+              <label for="file-upload" class="cursor-pointer px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm">Select Road Image</label>
+            </div>
+
+            <!-- Error State -->
+            <div id="results-error" hidden role="alert" class="rounded bg-error-container/40 border border-error/40 p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-error">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error_outline</span>
+                <span class="font-title text-title-md" data-design-text-token="title-md">Inference Request Failed</span>
+              </div>
+              <p id="results-error-msg" class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">POST /detect failed or backend is unreachable. Verify API URL in Settings and retry.</p>
+            </div>
+
+            <!-- 4 Result Summary Cards + Expandable Detections Table -->
+            <div id="results-content" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+                <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-secondary/40 transition-colors duration-state-change">
+                  <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Total Potholes Detected</span>
+                  <span id="res-count" class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">2</span>
+                </div>
+                <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-secondary/40 transition-colors duration-state-change">
+                  <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Average Confidence</span>
+                  <span id="res-conf" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">93.5%</span>
+                </div>
+                <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-secondary/40 transition-colors duration-state-change">
+                  <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Processing Time</span>
+                  <span id="res-time" class="font-headline text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">18 ms</span>
+                </div>
+                <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:border-secondary/40 transition-colors duration-state-change">
+                  <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Detection Status</span>
+                  <span id="res-status" class="font-headline text-headline-lg text-success" data-design-text-token="headline-lg">Completed</span>
+                </div>
+              </div>
+
+              <!-- Individual Detection List with Expandable Details & Copy Coordinates -->
+              <div class="overflow-x-auto rounded bg-surface-container-lowest border border-outline-variant">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-low">
+                      <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-outline">Detection ID</th>
+                      <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-outline">Object Class</th>
+                      <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-outline">Confidence</th>
+                      <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-outline">Bounding Box (x1, y1, x2, y2)</th>
+                      <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-outline text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detections-tbody" class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-high/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-success"><span class="px-2 py-0.5 rounded-full bg-success-container/60 border border-success/30">DET-01</span></td>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">pothole</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-success tabular-nums">96.0%</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">[422, 496, 883, 777]</td>
+                      <td class="px-gutter-md py-gutter-sm text-right space-x-2 whitespace-nowrap">
+                        <button type="button" class="copy-coords-btn font-label text-label-sm text-secondary hover:underline" data-coords="[422, 496, 883, 777]">Copy Coords</button>
+                        <button type="button" class="toggle-det-btn font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-target="det-detail-1">Details</button>
+                      </td>
+                    </tr>
+                    <tr id="det-detail-1" hidden class="bg-surface-container-low/60">
+                      <td colspan="5" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                        Box Size: 461 × 281 px · Area: 129,541 px² · Source: Sample Preview (YOLOv8m)
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high/50 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-success"><span class="px-2 py-0.5 rounded-full bg-success-container/60 border border-success/30">DET-02</span></td>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">pothole</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-success tabular-nums">91.0%</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">[1075, 583, 1497, 842]</td>
+                      <td class="px-gutter-md py-gutter-sm text-right space-x-2 whitespace-nowrap">
+                        <button type="button" class="copy-coords-btn font-label text-label-sm text-secondary hover:underline" data-coords="[1075, 583, 1497, 842]">Copy Coords</button>
+                        <button type="button" class="toggle-det-btn font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-target="det-detail-2">Details</button>
+                      </td>
+                    </tr>
+                    <tr id="det-detail-2" hidden class="bg-surface-container-low/60">
+                      <td colspan="5" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                        Box Size: 422 × 259 px · Area: 109,298 px² · Source: Sample Preview (YOLOv8m)
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Original vs Annotated Image Comparison (Side-by-Side + Split Slider + Zoom + Fullscreen + Downloads) -->
+          <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Original vs. Annotated Comparison</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">POST /detect_with_visualization · Annotated JPEG Output</span>
+              </div>
+
+              <!-- Comparison Mode, Zoom & Fullscreen Controls -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <div class="inline-flex rounded bg-surface-container-low border border-outline-variant p-0.5 gap-0.5" role="group" aria-label="Comparison view mode">
+                  <button type="button" data-compare-mode="side" class="compare-mode-btn px-2 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Side-by-Side</button>
+                  <button type="button" data-compare-mode="slider" class="compare-mode-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Split Slider</button>
+                </div>
+                <div class="inline-flex items-center rounded bg-surface-container-low border border-outline-variant px-2 py-1 gap-2">
+                  <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">-</button>
+                  <span id="zoom-label" class="font-mono text-mono-sm text-on-surface tabular-nums">100%</span>
+                  <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="text-on-surface-variant hover:text-on-surface font-mono text-mono-sm">+</button>
+                  <button id="zoom-fit-btn" type="button" class="font-label text-label-sm text-secondary hover:underline pl-1 border-l border-outline-variant">Fit</button>
+                </div>
+                <button id="fullscreen-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-secondary/40">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fullscreen</span>
+                  <span>Full Screen</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Side-by-Side Mode -->
+            <div id="compare-side-view" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">Original Frame</span>
+                <div class="rounded overflow-hidden border border-outline-variant bg-surface-container-lowest h-64 flex items-center justify-center">
+                  <img id="compare-original-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Original unannotated road surface frame" class="zoomable-img w-full h-full object-cover transition-transform duration-150">
+                  <span id="compare-original-empty" hidden class="font-body text-body-sm text-outline">No original image</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-success" data-design-text-token="label-sm">Annotated Output (Green Boxes)</span>
+                <div class="relative rounded overflow-hidden border border-success/50 bg-surface-container-lowest h-64 flex items-center justify-center">
+                  <img id="compare-annotated-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Annotated road surface frame with green pothole detection boxes" class="zoomable-img w-full h-full object-cover transition-transform duration-150">
+                  <div id="compare-boxes" class="absolute inset-0 pointer-events-none">
+                    <div class="absolute left-[22%] top-[46%] w-[24%] h-[26%] border-2 border-success bg-success/15 rounded-sm">
+                      <span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm bg-success text-on-success font-mono text-mono-sm tabular-nums whitespace-nowrap">pothole 0.96</span>
+                    </div>
+                    <div class="absolute left-[56%] top-[54%] w-[22%] h-[24%] border-2 border-success bg-success/15 rounded-sm">
+                      <span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm bg-success text-on-success font-mono text-mono-sm tabular-nums whitespace-nowrap">pothole 0.91</span>
+                    </div>
+                  </div>
+                  <span id="compare-annotated-empty" hidden class="font-body text-body-sm text-outline">Run analysis to render annotated JPEG</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Split Slider Mode -->
+            <div id="compare-slider-view" hidden class="flex flex-col gap-gutter-sm">
+              <div class="relative rounded overflow-hidden border border-outline-variant bg-surface-container-lowest h-72 select-none">
+                <img id="slider-orig-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Original frame" class="w-full h-full object-cover">
+                <div id="slider-overlay" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 0 0 50%);">
+                  <img id="slider-ann-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Annotated frame" class="w-full h-full object-cover">
+                  <div class="absolute left-[22%] top-[46%] w-[24%] h-[26%] border-2 border-success bg-success/15 rounded-sm">
+                    <span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm bg-success text-on-success font-mono text-mono-sm tabular-nums whitespace-nowrap">pothole 0.96</span>
+                  </div>
+                  <div class="absolute left-[56%] top-[54%] w-[22%] h-[24%] border-2 border-success bg-success/15 rounded-sm">
+                    <span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm bg-success text-on-success font-mono text-mono-sm tabular-nums whitespace-nowrap">pothole 0.91</span>
+                  </div>
+                </div>
+                <div id="slider-divider" class="absolute top-0 bottom-0 w-0.5 bg-secondary shadow-[0_0_8px_#4CD7F6]" style="left: 50%;"></div>
+              </div>
+              <input id="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparison split slider" class="w-full accent-secondary">
+            </div>
+
+            <!-- Download Actions -->
+            <footer class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button id="download-original-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-lg border border-outline-variant hover:border-secondary/40 disabled:opacity-50 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Original Image</span>
+              </button>
+              <button id="download-annotated-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/25 hover:bg-primary-container/90 disabled:opacity-50 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Annotated Image</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Notification Toast -->
+        <div id="studio-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 rounded-md bg-surface-container-high border border-success/40 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm shadow-xl">
+          <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+          <span id="studio-toast-msg" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Ready.</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Preview Modal -->
+  <div id="fullscreen-modal" hidden role="dialog" aria-modal="true" aria-label="Full-screen annotated preview" class="fixed inset-0 z-50 bg-scrim/85 backdrop-blur-sm flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-5xl rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <span class="font-headline text-headline-md text-on-surface">Full-Screen Annotated Preview</span>
+        <button id="close-fullscreen" type="button" aria-label="Close full-screen preview" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="relative rounded overflow-hidden border border-success/50 bg-surface-container-lowest">
+        <img id="fullscreen-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Full-screen annotated preview" class="w-full max-h-[768px] object-contain" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="50df1530a896fee8===../../images/road_pothole_main.jpg|||50df1530a896fee8===../../images/road_pothole_main.jpg|||50df1530a896fee8===../../images/road_pothole_main.jpg|||50df1530a896fee8===../../images/road_pothole_main.jpg">
+    (function () {
+      const API_BASE = 'https://api.smartroad.ai';
+      const sidebar = document.getElementById('app-sidebar');
+      const toggle = document.getElementById('sidebar-toggle');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (toggle && sidebar) toggle.addEventListener('click', () => sidebar.classList.toggle('sidebar-collapsed'));
+      if (mobileBtn && sidebar && backdrop) {
+        mobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'flex');
+          backdrop.removeAttribute('hidden');
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
+          backdrop.setAttribute('hidden', '');
+        });
+      }
+
+      // API Connection Indicator (GET /health)
+      const apiBtn = document.getElementById('api-status-btn');
+      const apiDot = document.getElementById('api-dot');
+      const apiText = document.getElementById('api-status-text');
+      const apiPop = document.getElementById('api-status-popover');
+      const apiPopTag = document.getElementById('api-popover-tag');
+      const apiPopDesc = document.getElementById('api-popover-desc');
+
+      function setApiState(state) {
+        if (!apiBtn) return;
+        apiBtn.dataset.apiState = state;
+        if (state === 'connected') {
+          apiBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container/60 text-on-success-container border border-success/30 whitespace-nowrap';
+          apiDot.className = 'w-2 h-2 rounded-full bg-success shrink-0';
+          apiText.textContent = 'Live Backend Connected';
+          apiPopTag.textContent = '200 OK';
+          apiPopDesc.textContent = 'GET /health healthy. POST /detect & POST /detect_with_visualization ready.';
+        } else if (state === 'loading') {
+          apiBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container/20 text-primary border border-primary/30 whitespace-nowrap';
+          apiDot.className = 'w-2 h-2 rounded-full bg-secondary animate-pulse shrink-0';
+          apiText.textContent = 'Checking GET /health...';
+          apiPopTag.textContent = 'Polling';
+          apiPopDesc.textContent = 'Polling FastAPI /health endpoint...';
+        } else if (state === 'error') {
+          apiBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container/60 text-on-error-container border border-error/40 whitespace-nowrap';
+          apiDot.className = 'w-2 h-2 rounded-full bg-error shrink-0';
+          apiText.textContent = 'API Disconnected';
+          apiPopTag.textContent = 'Error';
+          apiPopDesc.textContent = 'GET /health unreachable. Check FastAPI server in Settings.';
+        } else {
+          apiBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant whitespace-nowrap';
+          apiDot.className = 'w-2 h-2 rounded-full bg-outline shrink-0';
+          apiText.textContent = 'Demo Mode · API Disconnected';
+          apiPopTag.textContent = 'Demo';
+          apiPopDesc.textContent = 'Showing clearly labeled sample preview data. No live backend connected.';
+        }
+      }
+
+      if (apiBtn && apiPop) {
+        apiBtn.addEventListener('click', () => {
+          const open = apiPop.hasAttribute('hidden');
+          apiPop.toggleAttribute('hidden', !open);
+          apiBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.querySelectorAll('.api-state-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setApiState(btn.dataset.setApi);
+            apiPop.setAttribute('hidden', '');
+          });
+        });
+      }
+
+      // Studio State & Scanning Simulation
+      let currentFile = null;
+      let originalDownloadUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8';
+      let annotatedDownloadUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8';
+      let scanTimer = null;
+
+      const dropZone = document.getElementById('drop-zone');
+      const fileInput = document.getElementById('file-upload');
+      const uploadErr = document.getElementById('upload-error');
+      const uploadErrMsg = document.getElementById('upload-error-msg');
+      const previewImg = document.getElementById('studio-preview-img');
+      const previewEmpty = document.getElementById('preview-empty');
+      const previewName = document.getElementById('preview-filename');
+      const previewMeta = document.getElementById('preview-meta');
+      const scanOverlay = document.getElementById('scan-overlay');
+      const scanRing = document.getElementById('scan-ring');
+      const scanPct = document.getElementById('scan-pct');
+      const scanMsg = document.getElementById('scan-status-msg');
+      const analyzeBtn = document.getElementById('analyze-btn');
+      const dlAnnBtn = document.getElementById('download-annotated-btn');
+      const dlOrigBtn = document.getElementById('download-original-btn');
+
+      const resPill = document.getElementById('results-status-pill');
+      const resLoading = document.getElementById('results-loading');
+      const resEmpty = document.getElementById('results-empty');
+      const resError = document.getElementById('results-error');
+      const resContent = document.getElementById('results-content');
+
+      const compOrig = document.getElementById('compare-original-img');
+      const compOrigEmpty = document.getElementById('compare-original-empty');
+      const compAnn = document.getElementById('compare-annotated-img');
+      const compAnnEmpty = document.getElementById('compare-annotated-empty');
+      const compBoxes = document.getElementById('compare-boxes');
+
+      const toast = document.getElementById('studio-toast');
+      const toastMsg = document.getElementById('studio-toast-msg');
+
+      function showToast(msg) {
+        if (!toast) return;
+        toastMsg.textContent = msg;
+        toast.removeAttribute('hidden');
+        setTimeout(() => toast.setAttribute('hidden', ''), 3000);
+      }
+
+      const scanSteps = [
+        { pct: 18, text: 'Uploading image...' },
+        { pct: 38, text: 'Initializing YOLOv8 model...' },
+        { pct: 62, text: 'Analyzing road surface...' },
+        { pct: 84, text: 'Detecting potholes...' },
+        { pct: 95, text: 'Generating annotated image...' },
+        { pct: 100, text: 'Analysis completed.' }
+      ];
+
+      function runScanAnimation(onDone) {
+        if (scanTimer) clearInterval(scanTimer);
+        let step = 0;
+        const circumference = 125.6;
+        function applyStep(s) {
+          scanPct.textContent = s.pct + '%';
+          scanRing.style.strokeDashoffset = String(circumference - (s.pct / 100) * circumference);
+          scanMsg.textContent = s.text;
+        }
+        applyStep(scanSteps[0]);
+        scanTimer = setInterval(() => {
+          step++;
+          if (step >= scanSteps.length) {
+            clearInterval(scanTimer);
+            scanTimer = null;
+            if (onDone) onDone();
+            return;
+          }
+          applyStep(scanSteps[step]);
+        }, 320);
+      }
+
+      function setStudioState(mode) {
+        if (mode !== 'loading' && scanTimer) {
+          clearInterval(scanTimer);
+          scanTimer = null;
+        }
+        resLoading.toggleAttribute('hidden', mode !== 'loading');
+        resEmpty.toggleAttribute('hidden', mode !== 'empty');
+        resError.toggleAttribute('hidden', mode !== 'error');
+        resContent.toggleAttribute('hidden', mode !== 'sample' && mode !== 'success');
+        scanOverlay.toggleAttribute('hidden', mode !== 'loading');
+
+        document.querySelectorAll('.studio-state-btn').forEach(b => {
+          const active = b.dataset.studioState === mode;
+          b.className = active
+            ? 'studio-state-btn px-2 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm'
+            : 'studio-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+        });
+
+        if (mode === 'sample' || mode === 'success') {
+          resPill.textContent = mode === 'sample' ? 'SAMPLE DATA' : 'COMPLETED';
+          resPill.className = mode === 'sample'
+            ? 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap'
+            : 'px-gutter-sm py-gutter-xs rounded-full bg-success-container/60 text-on-success-container border border-success/30 font-label text-label-sm whitespace-nowrap';
+          previewImg.removeAttribute('hidden');
+          previewEmpty.setAttribute('hidden', '');
+          compOrig.removeAttribute('hidden');
+          compOrigEmpty.setAttribute('hidden', '');
+          compAnn.removeAttribute('hidden');
+          compBoxes.removeAttribute('hidden');
+          compAnnEmpty.setAttribute('hidden', '');
+          dlAnnBtn.disabled = false;
+          dlOrigBtn.disabled = false;
+          analyzeBtn.disabled = false;
+        } else if (mode === 'empty') {
+          resPill.textContent = 'IDLE';
+          resPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-outline border border-outline-variant font-label text-label-sm whitespace-nowrap';
+          previewImg.setAttribute('hidden', '');
+          previewEmpty.removeAttribute('hidden');
+          compOrig.setAttribute('hidden', '');
+          compOrigEmpty.removeAttribute('hidden', '');
+          compAnn.setAttribute('hidden', '');
+          compBoxes.setAttribute('hidden', '');
+          compAnnEmpty.removeAttribute('hidden');
+          dlAnnBtn.disabled = true;
+          dlOrigBtn.disabled = true;
+          analyzeBtn.disabled = !currentFile;
+        } else if (mode === 'loading') {
+          resPill.textContent = 'PROCESSING';
+          resPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-primary-container/25 text-primary border border-primary/30 font-label text-label-sm whitespace-nowrap';
+          dlAnnBtn.disabled = true;
+          runScanAnimation(() => {
+            setStudioState('sample');
+            showToast('Preview scan complete (sample data).');
+          });
+        } else if (mode === 'error') {
+          resPill.textContent = 'ERROR';
+          resPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-error-container/60 text-on-error-container border border-error/40 font-label text-label-sm whitespace-nowrap';
+          dlAnnBtn.disabled = true;
+        }
+      }
+
+      document.querySelectorAll('.studio-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => setStudioState(btn.dataset.studioState));
+      });
+
+      document.getElementById('cancel-scan-btn')?.addEventListener('click', () => {
+        setStudioState('empty');
+        showToast('Analysis cancelled.');
+      });
+
+      function validateAndLoadFile(file) {
+        if (!file) return;
+        const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+        const extOk = /\.(jpe?g|png)$/i.test(file.name);
+        if (!validTypes.includes(file.type) && !extOk) {
+          uploadErrMsg.textContent = 'Unsupported file "' + file.name + '". Only JPG, JPEG, and PNG images are accepted.';
+          uploadErr.removeAttribute('hidden');
+          return;
+        }
+        if (file.size > 25 * 1024 * 1024) {
+          uploadErrMsg.textContent = 'File exceeds 25 MB limit.';
+          uploadErr.removeAttribute('hidden');
+          return;
+        }
+        uploadErr.setAttribute('hidden', '');
+        currentFile = file;
+        const objUrl = URL.createObjectURL(file);
+        originalDownloadUrl = objUrl;
+        previewImg.onload = () => {
+          previewMeta.textContent = previewImg.naturalWidth + ' × ' + previewImg.naturalHeight + ' · ' + (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+        };
+        previewImg.src = objUrl;
+        compOrig.src = objUrl;
+        document.getElementById('slider-orig-img').src = objUrl;
+        previewName.textContent = file.name;
+        setStudioState('empty');
+        previewImg.removeAttribute('hidden');
+        previewEmpty.setAttribute('hidden', '');
+        compOrig.removeAttribute('hidden');
+        compOrigEmpty.setAttribute('hidden', '');
+        dlOrigBtn.disabled = false;
+        analyzeBtn.disabled = false;
+        showToast('Image validated. Click Analyze Image to run YOLOv8.');
+      }
+
+      if (fileInput) fileInput.addEventListener('change', e => validateAndLoadFile(e.target.files[0]));
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.add('border-secondary', 'bg-surface-container-high/60'); }));
+        ['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.remove('border-secondary', 'bg-surface-container-high/60'); }));
+        dropZone.addEventListener('drop', e => validateAndLoadFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]));
+      }
+      document.getElementById('dismiss-upload-error')?.addEventListener('click', () => uploadErr.setAttribute('hidden', ''));
+
+      function clearAll() {
+        currentFile = null;
+        previewName.textContent = 'No image selected';
+        previewMeta.textContent = '—';
+        setStudioState('empty');
+      }
+      document.getElementById('remove-image-btn')?.addEventListener('click', clearAll);
+      document.getElementById('clear-all-btn')?.addEventListener('click', clearAll);
+      document.getElementById('load-sample-btn')?.addEventListener('click', () => {
+        currentFile = null;
+        originalDownloadUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8';
+        annotatedDownloadUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8';
+        previewImg.src = originalDownloadUrl;
+        compOrig.src = originalDownloadUrl;
+        compAnn.src = annotatedDownloadUrl;
+        previewName.textContent = 'cam04_frame_8821.jpg';
+        previewMeta.textContent = '1920 × 1080 · 2.40 MB';
+        setStudioState('sample');
+      });
+
+      // Expandable Detection Details & Copy Coordinates
+      document.querySelectorAll('.toggle-det-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = document.getElementById(btn.dataset.target);
+          if (row) row.toggleAttribute('hidden');
+        });
+      });
+      document.querySelectorAll('.copy-coords-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.coords).catch(() => {});
+          showToast('Copied coordinates ' + btn.dataset.coords);
+        });
+      });
+
+      // Comparison Mode (Side-by-Side vs Split Slider), Zoom & Fullscreen
+      let zoom = 100;
+      function applyZoom() {
+        document.getElementById('zoom-label').textContent = zoom + '%';
+        document.querySelectorAll('.zoomable-img').forEach(img => { img.style.transform = 'scale(' + (zoom / 100) + ')'; });
+      }
+      document.getElementById('zoom-in-btn')?.addEventListener('click', () => { zoom = Math.min(200, zoom + 25); applyZoom(); });
+      document.getElementById('zoom-out-btn')?.addEventListener('click', () => { zoom = Math.max(100, zoom - 25); applyZoom(); });
+      document.getElementById('zoom-fit-btn')?.addEventListener('click', () => { zoom = 100; applyZoom(); });
+
+      document.querySelectorAll('.compare-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.compareMode;
+          document.getElementById('compare-side-view').toggleAttribute('hidden', mode !== 'side');
+          document.getElementById('compare-slider-view').toggleAttribute('hidden', mode !== 'slider');
+          document.querySelectorAll('.compare-mode-btn').forEach(b => {
+            const active = b.dataset.compareMode === mode;
+            b.className = active
+              ? 'compare-mode-btn px-2 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm'
+              : 'compare-mode-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+          });
+        });
+      });
+      document.getElementById('compare-range')?.addEventListener('input', e => {
+        const v = e.target.value;
+        document.getElementById('slider-overlay').style.clipPath = 'inset(0 0 0 ' + v + '%)';
+        document.getElementById('slider-divider').style.left = v + '%';
+      });
+
+      const fsModal = document.getElementById('fullscreen-modal');
+      document.getElementById('fullscreen-btn')?.addEventListener('click', () => {
+        document.getElementById('fullscreen-img').src = compAnn.src;
+        fsModal.removeAttribute('hidden');
+      });
+      document.getElementById('close-fullscreen')?.addEventListener('click', () => fsModal.setAttribute('hidden', ''));
+
+      // Analyze Image -> POST /detect & POST /detect_with_visualization
+      if (analyzeBtn) {
+        analyzeBtn.addEventListener('click', async () => {
+          setStudioState('loading');
+          if (!currentFile) return;
+          try {
+            const form = new FormData();
+            form.append('file', currentFile);
+            const [jsonRes, imgRes] = await Promise.all([
+              fetch(API_BASE + '/detect', { method: 'POST', body: form }),
+              fetch(API_BASE + '/detect_with_visualization', { method: 'POST', body: form })
+            ]);
+            if (!jsonRes.ok || !imgRes.ok) throw new Error('Inference error');
+            const data = await jsonRes.json();
+            const blob = await imgRes.blob();
+            annotatedDownloadUrl = URL.createObjectURL(blob);
+            compAnn.src = annotatedDownloadUrl;
+            document.getElementById('res-count').textContent = String(data.total_detections ?? 0);
+            document.getElementById('res-conf').textContent = ((data.detection_summary?.average_confidence ?? 0) * 100).toFixed(1) + '%';
+            setStudioState('success');
+            showToast('Detection completed via FastAPI YOLOv8.');
+          } catch (err) {
+            setStudioState('error');
+            showToast('Backend unreachable. Configure API URL in Settings.');
+          }
+        });
+      }
+
+      dlAnnBtn?.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = annotatedDownloadUrl;
+        a.download = 'annotated_' + (currentFile ? currentFile.name : 'cam04_frame_8821.jpg');
+        a.click();
+        showToast('Annotated image download started.');
+      });
+      dlOrigBtn?.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = originalDownloadUrl;
+        a.download = currentFile ? currentFile.name : 'cam04_frame_8821.jpg';
+        a.click();
+        showToast('Original image download started.');
+      });
+    })();
+  </script>
+
+
+</body></html>

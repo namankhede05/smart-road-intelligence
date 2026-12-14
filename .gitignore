@@ -21,13 +21,26 @@ wheels/
 *.egg
 MANIFEST
 
-# Virtual Environment
+# Virtual Environments
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Node & Frontend Build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Environment Variables
 .env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
 # IDE
 .vscode/
@@ -45,18 +58,12 @@ venv.bak/
 ehthumbs.db
 Thumbs.db
 
-# Logs
+# Logs & Temporary Uploads
 *.log
-
-# Test files
 test_images/
 temp/
 tmp/
-
-# Model files (optional - uncomment if models are too large)
-# *.pt
-# *.pth
-# *.onnx
+uploads/
 
 # Cache
 .pytest_cache/

@@ -1,0 +1,1395 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detection History — Smart Road Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'background': '#0F131D',
+        'on-background': '#DFE2F1',
+        'surface': '#0F131D',
+        'surface-dim': '#0A0E18',
+        'surface-bright': '#353944',
+        'surface-container-lowest': '#0A0E18',
+        'surface-container-low': '#171B26',
+        'surface-container': '#1C1F2A',
+        'surface-container-high': '#262A35',
+        'surface-container-highest': '#313540',
+        'on-surface': '#DFE2F1',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#2C303D',
+        'inverse-surface': '#DFE2F1',
+        'inverse-on-surface': '#2C303B',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .animate-enter { animation: fadeSlideUp 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-delay-1 { animation-delay: 50ms; }
+    .animate-delay-2 { animation-delay: 100ms; }
+    .animate-delay-3 { animation-delay: 150ms; }
+    .skeleton-bar { animation: skeletonPulse 1.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .skeleton-bar { animation: none !important; }
+    }
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-brand-text { display: none; }
+    .sidebar-collapsed { width: 72px; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex bg-surface-dim relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-primary-container/10 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-secondary/5 blur-3xl"></div>
+    </div>
+
+    <!-- Tablet/Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-scrim/60 backdrop-blur-sm z-20 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-surface-container-low/95 backdrop-blur-md border-r border-outline-variant flex-col justify-between z-30 transition-[width,transform] duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-outline-variant">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19L9 5H15L20 19" stroke="#4CD7F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 7V10M12 13V17" stroke="#B4C5FF" stroke-width="1.75" stroke-linecap="round"></path>
+                <circle cx="12" cy="12" r="2.2" fill="#2563EB" stroke="#4CD7F6" stroke-width="1.2"></circle>
+              </svg>
+            </div>
+            <div class="sidebar-brand-text flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Smart Road</span>
+              <span class="font-mono text-mono-sm text-secondary truncate" data-design-text-token="mono-sm">Intelligence · v8</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-sm flex flex-col gap-gutter-xs mt-gutter-sm">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../ai-detection-studio/AIDetectionStudio.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">radar</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">AI Detection Studio</span>
+          </a>
+          <a href="../detection-history/DetectionHistory.html" aria-current="page" class="group relative flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container/20 text-on-primary-container border border-primary/30 transition-[transform,background-color,border-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Detection History</span>
+          </a>
+          <a href="../road-analytics/RoadAnalytics.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Road Analytics</span>
+          </a>
+          <a href="../location-reports/LocationReports.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">location_on</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Location Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label rounded bg-surface-container/90 border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">MODEL ENGINE</span>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">YOLOv8m</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Inference GPU · Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col z-10">
+      <!-- Top Navbar -->
+      <header class="h-16 sticky top-0 z-20 bg-surface-container-low/80 backdrop-blur-md border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs text-body-sm text-outline min-w-0">
+            <span class="hidden sm:inline truncate" data-design-text-token="body-sm">Smart Road Intelligence</span>
+            <span class="hidden sm:inline" aria-hidden="true">/</span>
+            <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Detection History</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hidden md:flex relative items-center w-56 xl:w-64">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="topbar-search" type="search" placeholder="Search detections, IDs..." aria-label="Search detections or IDs" class="w-full rounded bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant pl-9 pr-gutter-sm py-1.5 font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+          </div>
+
+          <!-- Interactive Backend API Connection Indicator (GET /health) -->
+          <div class="relative">
+            <button id="api-status-btn" type="button" aria-expanded="false" aria-controls="api-status-popover" data-api-state="disconnected" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+              <span id="api-dot" class="w-2 h-2 rounded-full bg-outline shrink-0" aria-hidden="true"></span>
+              <span id="api-status-text" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">API Disconnected · Local</span>
+              <span class="material-symbols-outlined text-[14px] text-outline" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="api-status-popover" hidden class="absolute right-0 mt-2 w-72 rounded-md bg-surface-container border border-outline-variant p-gutter-md shadow-xl z-40 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GET /health</span>
+                <span id="api-popover-tag" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Offline</span>
+              </div>
+              <p id="api-popover-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No FastAPI backend connected. Displaying sample &amp; browser localStorage records.</p>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+                <span class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">Preview Connection State</span>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <button type="button" data-set-api="connected" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-success hover:border-success/50">Connected</button>
+                  <button type="button" data-set-api="loading" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-secondary hover:border-secondary/50">Loading</button>
+                  <button type="button" data-set-api="disconnected" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-on-surface-variant hover:border-outline">Disconnected</button>
+                  <button type="button" data-set-api="error" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-error hover:border-error/50">Error</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw53-s72WQ0N6Vw8g6e4GdjOiG_7OuLJ1h291of33aPKYsOvOFlbQAohJ1qYXltGUR03-ZCS58Frjl9nDdiq0pRUFU8mbfhxU-PcKO1QNrifs33FkVEkC2TqLOkoLh4ALJNzfYYWq4VFWTCR6MC3rLbAIkn8wEr5RdbfQf6OL3JrKLUc1FjpvyBYiXClhWGbLuVf9k2A0HrT_HCrBr8XmFiUZilw9rm_ATmTxIY01Vba1AjNTC3JuUvQ" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-secondary/40">
+            <div class="hidden xl:flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Vance</span>
+              <span class="font-label text-label-sm text-outline truncate" data-design-text-token="label-sm">Lead Road Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- History Content -->
+      <main class="flex-1 p-gutter-md sm:p-gutter-lg xl:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Page Header & Preview Controls -->
+        <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md animate-enter">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Detection History</h1>
+              <span id="history-mode-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span>SAMPLE DATA · LOCAL STORAGE</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Inspect archived YOLOv8 road frames stored in browser <span class="font-mono text-mono-sm text-secondary">localStorage</span> and preview records prepared for FastAPI <span class="font-mono text-mono-sm text-secondary">POST /detect</span> integration.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Prototype State Switcher -->
+            <div class="inline-flex flex-wrap rounded bg-surface-container border border-outline-variant p-1 gap-1" role="group" aria-label="Preview history state">
+              <button type="button" data-history-state="sample" class="history-state-btn px-2 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Sample</button>
+              <button type="button" data-history-state="loading" class="history-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Loading</button>
+              <button type="button" data-history-state="empty" class="history-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Empty</button>
+              <button type="button" data-history-state="api-error" class="history-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">API Error</button>
+            </div>
+            <button id="reset-sample-btn" type="button" title="Restore default sample records in localStorage" class="px-gutter-sm py-gutter-sm rounded bg-surface-container text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-on-surface hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+              Reset Samples
+            </button>
+            <a href="../ai-detection-studio/AIDetectionStudio.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/25 hover:bg-primary-container/90 hover:-translate-y-0.5 transition-[transform,background-color] duration-state-change shrink-0 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_a_photo</span>
+              <span data-design-text-token="label-lg">Start New Detection</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- API Disconnected / Error Banner -->
+        <div id="api-disconnected-banner" role="status" class="rounded-md bg-surface-container/90 border border-outline-variant px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="api-banner-icon" class="material-symbols-outlined text-[18px] text-warning shrink-0" aria-hidden="true">cloud_off</span>
+            <span id="api-banner-text" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Backend API disconnected (<span class="font-mono text-mono-sm text-on-surface">GET /health</span>). Showing clearly labeled sample &amp; browser-local records; no cloud history database is claimed.</span>
+          </div>
+          <a href="../settings/Settings.html" class="font-label text-label-sm text-secondary hover:underline whitespace-nowrap shrink-0">Configure API URL</a>
+        </div>
+
+        <!-- Dynamic Summary Cards -->
+        <section aria-label="Detection summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md animate-enter animate-delay-1">
+          <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase text-outline truncate" data-design-text-token="label-sm">Total Images Scanned</span>
+              <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm shrink-0">SAMPLE</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-1">
+              <span id="sum-images" class="font-display text-headline-lg text-on-surface tabular-nums">6</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Local &amp; Preview</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase text-outline truncate" data-design-text-token="label-sm">Total Potholes Detected</span>
+              <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm shrink-0">SAMPLE</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-1">
+              <span id="sum-potholes" class="font-display text-headline-lg text-secondary tabular-nums">10</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Across scanned frames</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase text-outline truncate" data-design-text-token="label-sm">Average Confidence</span>
+              <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm shrink-0">SAMPLE</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-1">
+              <span id="sum-confidence" class="font-display text-headline-lg text-on-surface tabular-nums">92.4%</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Completed runs</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase text-outline truncate" data-design-text-token="label-sm">Successful Analyses</span>
+              <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm shrink-0">SAMPLE</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-1">
+              <span id="sum-success" class="font-display text-headline-lg text-success tabular-nums">4 / 6</span>
+              <span id="sum-success-rate" class="font-mono text-mono-sm text-success tabular-nums">66.7%</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Search & Advanced Filter System -->
+        <section aria-label="Search and filter controls" class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-md animate-enter animate-delay-2">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="relative flex items-center flex-1 min-w-[220px]">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="history-search" type="search" placeholder="Search by filename, detection ID (e.g. DET-8821), or road..." aria-label="Search detection history" class="w-full rounded bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="toggle-filters-btn" type="button" aria-expanded="true" aria-controls="filter-controls-grid" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+                <span>Filters</span>
+              </button>
+              <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-on-surface hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                <span>Clear All Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="filter-controls-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="date-filter" class="font-label text-label-sm text-outline">Date Range</label>
+              <select id="date-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+                <option value="all">All Dates</option>
+                <option value="today">Today (Dec 14)</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="status-filter" class="font-label text-label-sm text-outline">Processing Status</label>
+              <select id="status-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+                <option value="all">All Statuses</option>
+                <option value="successful">Successful</option>
+                <option value="processing">Processing</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="confidence-filter" class="font-label text-label-sm text-outline">Confidence Range</label>
+              <select id="confidence-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+                <option value="all">All Confidence</option>
+                <option value="high">High (≥ 94%)</option>
+                <option value="medium">Standard (85% – 93.9%)</option>
+                <option value="low">Low (&lt; 85%)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="count-filter" class="font-label text-label-sm text-outline">Pothole Count</label>
+              <select id="count-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+                <option value="all">Any Count</option>
+                <option value="multi">Multiple (2+)</option>
+                <option value="single">Single (1)</option>
+                <option value="none">None (0)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="sort-select" class="font-label text-label-sm text-outline">Sort By</label>
+              <select id="sort-select" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="confidence">Highest Confidence</option>
+                <option value="potholes">Most Potholes</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detection History Table & Responsive Cards -->
+        <section aria-label="Detection history records" class="w-full flex flex-col gap-gutter-md animate-enter animate-delay-2">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant overflow-hidden">
+            <!-- Loading Skeleton State -->
+            <div id="history-loading" hidden class="p-gutter-md flex flex-col gap-gutter-sm" aria-busy="true">
+              <div class="h-12 rounded bg-surface-container-high skeleton-bar"></div>
+              <div class="h-12 rounded bg-surface-container-high skeleton-bar"></div>
+              <div class="h-12 rounded bg-surface-container-high skeleton-bar"></div>
+              <div class="h-12 rounded bg-surface-container-high skeleton-bar"></div>
+            </div>
+
+            <!-- Desktop & Tablet Table -->
+            <div id="table-scroll-wrap" class="hidden md:block w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline">Preview</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline">Filename</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline whitespace-nowrap">Detection ID</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline">Potholes</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline whitespace-nowrap">Confidence</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline">Status</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline whitespace-nowrap">Date &amp; Time</th>
+                    <th scope="col" class="px-3 py-gutter-sm font-label text-label-sm uppercase text-outline text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Card List -->
+            <div id="history-mobile-cards" class="md:hidden divide-y divide-outline-variant"></div>
+
+            <!-- Empty History State (0 total records) -->
+            <div id="history-empty-all" hidden class="p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">history</span>
+              </div>
+              <div class="flex flex-col gap-1 max-w-md">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No Detection History Yet</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Run an image through AI Detection Studio to save local inspection records, or restore the sample preview dataset.</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+                <a href="../ai-detection-studio/AIDetectionStudio.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/25">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_a_photo</span>
+                  <span>Start New Detection</span>
+                </a>
+                <button id="empty-restore-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40">
+                  Restore Sample Records
+                </button>
+              </div>
+            </div>
+
+            <!-- No Search/Filter Results State -->
+            <div id="history-no-results" hidden class="p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[32px] text-outline" aria-hidden="true">search_off</span>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No matching detections</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Adjust your search query, status, or confidence filters to view records.</p>
+              <button id="no-results-clear-btn" type="button" class="mt-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40">
+                Clear All Filters
+              </button>
+            </div>
+
+            <!-- Pagination Footer -->
+            <footer id="pagination-bar" class="px-gutter-md py-gutter-sm border-t border-outline-variant bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span id="pagination-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–5 of 6 records</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <label for="page-size-select" class="font-label text-label-sm text-outline">Rows:</label>
+                  <select id="page-size-select" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-2 py-1 font-mono text-mono-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="prev-page-btn" type="button" class="px-gutter-sm py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface disabled:opacity-40 disabled:cursor-not-allowed">Prev</button>
+                <div id="page-numbers" class="flex items-center gap-1"></div>
+                <button id="next-page-btn" type="button" class="px-gutter-sm py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <!-- Compact Visual Analytics Section -->
+        <section aria-label="Compact visual analytics" class="flex flex-col gap-gutter-md animate-enter animate-delay-3">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Session &amp; Sample Analytics</h2>
+              <span class="px-2 py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm">SAMPLE PREVIEW</span>
+            </div>
+            <a href="../road-analytics/RoadAnalytics.html" class="inline-flex items-center gap-1 font-label text-label-sm text-secondary hover:underline">
+              <span>Open Full Road Analytics</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+            <!-- Chart 1: Detection Activity Over Time -->
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Detection Activity</span>
+                <span class="font-mono text-mono-sm text-outline">By Record</span>
+              </div>
+              <div id="chart-activity" class="h-32 flex items-end gap-2 pt-4 px-1 border-b border-outline-variant"></div>
+              <span class="font-body text-body-sm text-outline">Potholes detected per recent scan in active view.</span>
+            </article>
+
+            <!-- Chart 2: Confidence Distribution -->
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Confidence Distribution</span>
+                <span class="font-mono text-mono-sm text-outline">YOLOv8m</span>
+              </div>
+              <div id="chart-confidence" class="flex flex-col gap-gutter-sm py-2"></div>
+            </article>
+
+            <!-- Chart 3: Potholes by Image -->
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Potholes by Frame</span>
+                <span class="font-mono text-mono-sm text-outline">Top Frames</span>
+              </div>
+              <div id="chart-by-image" class="flex flex-col gap-gutter-xs py-1"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detection Details Slide-Over Drawer -->
+  <div id="detail-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-0 z-50 flex justify-end bg-scrim/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl bg-surface-container border-l border-outline-variant h-full overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+      <header class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <div class="flex flex-col gap-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span id="drawer-det-id" class="font-mono text-mono-sm text-secondary">DET-2026-8821</span>
+            <span id="drawer-status-pill" class="px-2 py-0.5 rounded-full bg-success-container/60 text-on-success-container border border-success/30 font-label text-label-sm">Successful</span>
+            <span id="drawer-source-pill" class="px-2 py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm">SAMPLE</span>
+          </div>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">cam04_frame_8821.jpg</h2>
+          <span id="drawer-road" class="font-body text-body-sm text-outline">I-95 Northbound · Mile 42</span>
+        </div>
+        <button id="close-drawer" type="button" aria-label="Close details drawer" class="w-9 h-9 rounded flex items-center justify-center bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Image Comparison Tabs -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="inline-flex rounded bg-surface-container-low border border-outline-variant p-1 gap-1" role="tablist">
+            <button id="tab-annotated" type="button" role="tab" aria-selected="true" class="drawer-img-tab px-3 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Annotated Image</button>
+            <button id="tab-original" type="button" role="tab" aria-selected="false" class="drawer-img-tab px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Original Image</button>
+          </div>
+          <span id="drawer-dims" class="font-mono text-mono-sm text-outline tabular-nums">1920 × 1080</span>
+        </div>
+
+        <div class="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          <img id="drawer-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8" alt="Inspection preview" class="w-full h-64 object-cover block">
+          <div id="drawer-boxes-layer" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+      </div>
+
+      <!-- Summary Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Potholes</span>
+          <span id="drawer-count" class="font-mono text-mono-md text-secondary tabular-nums">2</span>
+        </div>
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Avg Confidence</span>
+          <span id="drawer-conf" class="font-mono text-mono-md text-on-surface tabular-nums">93.5%</span>
+        </div>
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Processing Time</span>
+          <span id="drawer-time" class="font-mono text-mono-md text-on-surface tabular-nums">18 ms</span>
+        </div>
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Model</span>
+          <span id="drawer-model" class="font-mono text-mono-md text-on-surface">YOLOv8m</span>
+        </div>
+      </div>
+
+      <!-- Timestamp -->
+      <div class="flex items-center justify-between text-body-sm text-on-surface-variant px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant">
+        <span>Detection Timestamp</span>
+        <span id="drawer-date" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-14 09:14:22</span>
+      </div>
+
+      <!-- Individual Detections List -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Individual Pothole Detections</span>
+        <div id="drawer-detections-list" class="flex flex-col gap-gutter-xs"></div>
+      </div>
+
+      <!-- Drawer Actions -->
+      <footer class="mt-auto pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+        <button id="drawer-copy-all" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+          <span>Copy All Coords</span>
+        </button>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="drawer-download-orig" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Original</span>
+          </button>
+          <button id="drawer-download-ann" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/25 hover:bg-primary-container/90">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Download Annotated</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 bg-scrim/75 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-error-container/50 border border-error/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">delete_forever</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 id="delete-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Delete Detection Record?</h2>
+          <p id="delete-modal-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">This removes the record from your browser localStorage history. This action cannot be undone.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-delete-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40">Cancel</button>
+        <button id="confirm-delete-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container font-label text-label-sm border border-error/40 hover:bg-error-container/80">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 rounded-md bg-surface-container-high border border-secondary/40 px-gutter-md py-gutter-sm shadow-xl flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-body text-body-sm text-on-surface">Action completed.</span>
+  </div>
+
+  <script data-stitch-original-script="50df1530a896fee8===../../images/road_pothole_main.jpg|||7cf871f80ee141a1===../../images/road_pothole_highway.jpg|||0981423d90d080e9===../../images/road_pothole_urban.jpg|||6cdb15c85c991a7f===../../images/road_pothole_bridge.jpg|||7cf871f80ee141a1===../../images/road_pothole_highway.jpg|||0981423d90d080e9===../../images/road_pothole_urban.jpg">
+    (function () {
+      const STORAGE_KEY = 'sri_detection_history_v1';
+
+      const SAMPLE_RECORDS = [
+        {
+          id: 'DET-2026-8821',
+          filename: 'cam04_frame_8821.jpg',
+          road: 'I-95 Northbound · Mile 42',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB8gQnp80kaML0nWBi2gvL_gzu1W3c6a9l1sgUEhwTVNG9Lvhq8UGIfgap2i9zwAKYfJe5IN_SVaLXcPZMUUq5gbgOQGPaVwtRervEARNcdpf5GRKGojomIAR-41rESje8cfLCptwjle7OI0yVKkQWYITtC6feJBBysDzFyYPGXF7tf356uiB2Eka8NwLwV5yw-JEt786kxJreTb9ZiDA1ZAlUscxyFSOS3z9ntBcYvw_4FAqCkULIQdS8',
+          dimensions: '1920 × 1080',
+          potholes: 2,
+          confidence: 93.5,
+          status: 'successful',
+          processingMs: 18,
+          model: 'YOLOv8m',
+          date: '2026-12-14 09:14:22',
+          daysAgo: 0,
+          source: 'sample',
+          boxes: [
+            { id: 'BOX-01', cls: 'pothole', conf: 96.0, coords: [422, 496, 883, 777], pct: { left: 22, top: 46, width: 24, height: 26 } },
+            { id: 'BOX-02', cls: 'pothole', conf: 91.0, coords: [1075, 583, 1497, 842], pct: { left: 56, top: 54, width: 22, height: 24 } }
+          ]
+        },
+        {
+          id: 'DET-2026-8819',
+          filename: 'hwy101_sec_09.jpg',
+          road: 'US-101 Arterial · Exit 18',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEAkPGZ3L1sruARt_hjTOBMPU0rJkeLl5MXyfJOJHxOHnzzOcTVKR2jepgSFetvJD9d7pq9hVrCTl6vMBDGUxbM047Af-Gd6j4NL9QP7arnf4b5cQGsryZc07-OPIdSGMpnhOyYTO9jOCuPq2EA1o8DNcrAJf3903AqHUQVp1gwPGMK2Na8lx6Cl_592qELkEqbRA7BBf4WFJmyMuGuyOSZ2Ewp88d94na1a44k37tFz2MAVHB-Qxmrx4gf7S4',
+          dimensions: '1920 × 1080',
+          potholes: 1,
+          confidence: 96.2,
+          status: 'successful',
+          processingMs: 15,
+          model: 'YOLOv8m',
+          date: '2026-12-14 08:52:10',
+          daysAgo: 0,
+          source: 'sample',
+          boxes: [
+            { id: 'BOX-01', cls: 'pothole', conf: 96.2, coords: [680, 520, 1120, 810], pct: { left: 35, top: 48, width: 23, height: 27 } }
+          ]
+        },
+        {
+          id: 'DET-2026-8814',
+          filename: 'oakridge_int_112.png',
+          road: 'Oakridge Ave & 4th St',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjjkR75UtMW9h69WGczNbR_GMN6nd9mWXTp9UpfxnWMxHU8kioouiHWKT1_9ImPipeyFWa6jREsOYv4AXY9VON0iQKobhXlB3m28os5cgqSga_U5Md8QOus1HAArdw2WkRBxQ9dCG_rmKYzFS_Sfucrs5BozrnqVaETU5Jkbc_2ZYqJ8Vv7LboK3JOwj-abra7TSW0yP8RJKBOYYgMOjsC32_jl1cnHHCumD-s8u27qtvk-GQZGQd8SDwkZQ',
+          dimensions: '2560 × 1440',
+          potholes: 4,
+          confidence: 91.8,
+          status: 'successful',
+          processingMs: 24,
+          model: 'YOLOv8m',
+          date: '2026-12-12 16:19:05',
+          daysAgo: 2,
+          source: 'sample',
+          boxes: [
+            { id: 'BOX-01', cls: 'pothole', conf: 94.1, coords: [320, 610, 620, 840], pct: { left: 14, top: 45, width: 16, height: 18 } },
+            { id: 'BOX-02', cls: 'pothole', conf: 92.4, coords: [810, 590, 1140, 820], pct: { left: 36, top: 42, width: 18, height: 19 } },
+            { id: 'BOX-03', cls: 'pothole', conf: 90.8, coords: [1320, 670, 1690, 920], pct: { left: 58, top: 52, width: 17, height: 18 } },
+            { id: 'BOX-04', cls: 'pothole', conf: 89.9, coords: [1820, 710, 2110, 960], pct: { left: 77, top: 56, width: 14, height: 18 } }
+          ]
+        },
+        {
+          id: 'DET-2026-8808',
+          filename: 'bridge_deck_04.jpg',
+          road: 'Harbor Span Bridge · East',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDvzRanTfxfmELXzPDxQzFODJTjhtVeuUrVT49gkoREE7RPVfVs9Co2M_ZMTaEKzowAE1Qrr3DvDPX7ziA4AJf426ciOWnedfJvQ-Hxm6HHJMIU7WB6xQzZnIaxgdyaLBpG1Zo5Etkhge5O-YQ5jqZmZgn9dQaGglbnuTO3FJ1iGZINUgTZV4imeXqukGKnwi-7lQ_pyx60TuKahCYkuCw18VtFAUNlYHt5rakGbRjSEx8TDcDAVDct3nW0i8Q',
+          dimensions: '1920 × 1080',
+          potholes: 3,
+          confidence: 88.4,
+          status: 'successful',
+          processingMs: 19,
+          model: 'YOLOv8m',
+          date: '2026-12-09 11:45:33',
+          daysAgo: 5,
+          source: 'sample',
+          boxes: [
+            { id: 'BOX-01', cls: 'pothole', conf: 90.2, coords: [410, 540, 720, 760], pct: { left: 21, top: 50, width: 16, height: 20 } },
+            { id: 'BOX-02', cls: 'pothole', conf: 88.1, coords: [920, 580, 1210, 790], pct: { left: 48, top: 54, width: 15, height: 19 } },
+            { id: 'BOX-03', cls: 'pothole', conf: 86.9, coords: [1340, 620, 1610, 820], pct: { left: 70, top: 57, width: 14, height: 18 } }
+          ]
+        },
+        {
+          id: 'DET-2026-8803',
+          filename: 'corridor_west_02.jpg',
+          road: 'West Loop · Sector 7',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEAkPGZ3L1sruARt_hjTOBMPU0rJkeLl5MXyfJOJHxOHnzzOcTVKR2jepgSFetvJD9d7pq9hVrCTl6vMBDGUxbM047Af-Gd6j4NL9QP7arnf4b5cQGsryZc07-OPIdSGMpnhOyYTO9jOCuPq2EA1o8DNcrAJf3903AqHUQVp1gwPGMK2Na8lx6Cl_592qELkEqbRA7BBf4WFJmyMuGuyOSZ2Ewp88d94na1a44k37tFz2MAVHB-Qxmrx4gf7S4',
+          dimensions: '1920 × 1080',
+          potholes: 0,
+          confidence: null,
+          status: 'processing',
+          processingMs: null,
+          model: 'YOLOv8m',
+          date: '2026-12-14 09:40:00',
+          daysAgo: 0,
+          source: 'local',
+          boxes: []
+        },
+        {
+          id: 'DET-2026-8799',
+          filename: 'tunnel_entry_corrupt.png',
+          road: 'Midtown Tunnel · Lane 2',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjjkR75UtMW9h69WGczNbR_GMN6nd9mWXTp9UpfxnWMxHU8kioouiHWKT1_9ImPipeyFWa6jREsOYv4AXY9VON0iQKobhXlB3m28os5cgqSga_U5Md8QOus1HAArdw2WkRBxQ9dCG_rmKYzFS_Sfucrs5BozrnqVaETU5Jkbc_2ZYqJ8Vv7LboK3JOwj-abra7TSW0yP8RJKBOYYgMOjsC32_jl1cnHHCumD-s8u27qtvk-GQZGQd8SDwkZQ',
+          dimensions: '1280 × 720',
+          potholes: 0,
+          confidence: null,
+          status: 'failed',
+          processingMs: null,
+          model: 'YOLOv8m',
+          date: '2026-12-02 14:11:48',
+          daysAgo: 12,
+          source: 'sample',
+          boxes: []
+        }
+      ];
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+      }
+
+      function saveRecords(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+
+      let records = loadRecords();
+      let currentPage = 1;
+      let pageSize = 5;
+      let activeDrawerRecord = null;
+      let activeDrawerTab = 'annotated';
+      let pendingDeleteId = null;
+
+      // Sidebar & Mobile Drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const toggle = document.getElementById('sidebar-toggle');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      if (toggle && sidebar) toggle.addEventListener('click', () => sidebar.classList.toggle('sidebar-collapsed'));
+      function openMobileSidebar() {
+        sidebar.classList.remove('hidden');
+        sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'flex');
+        sidebarBackdrop.removeAttribute('hidden');
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
+        sidebarBackdrop.setAttribute('hidden', '');
+      }
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileSidebar);
+      if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+      // API Status Popover (GET /health)
+      const apiBtn = document.getElementById('api-status-btn');
+      const apiPopover = document.getElementById('api-status-popover');
+      const apiDot = document.getElementById('api-dot');
+      const apiStatusText = document.getElementById('api-status-text');
+      const apiPopoverTag = document.getElementById('api-popover-tag');
+      const apiPopoverDesc = document.getElementById('api-popover-desc');
+      const apiBanner = document.getElementById('api-disconnected-banner');
+      const apiBannerText = document.getElementById('api-banner-text');
+
+      function setApiState(state) {
+        apiBtn.dataset.apiState = state;
+        apiDot.className = 'w-2 h-2 rounded-full shrink-0';
+        if (state === 'connected') {
+          apiDot.classList.add('bg-success');
+          apiStatusText.textContent = 'API Connected · 24ms';
+          apiPopoverTag.textContent = '200 OK';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-success';
+          apiPopoverDesc.textContent = 'FastAPI YOLOv8 backend reachable. Ready for POST /detect & POST /detect_with_visualization.';
+          apiBanner.setAttribute('hidden', '');
+        } else if (state === 'loading') {
+          apiDot.classList.add('bg-secondary', 'animate-pulse');
+          apiStatusText.textContent = 'Checking /health...';
+          apiPopoverTag.textContent = 'Probing';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-secondary';
+          apiPopoverDesc.textContent = 'Sending GET /health request to configured FastAPI endpoint...';
+          apiBanner.removeAttribute('hidden');
+        } else if (state === 'error') {
+          apiDot.classList.add('bg-error');
+          apiStatusText.textContent = 'API Error · 503';
+          apiPopoverTag.textContent = 'Unreachable';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-error';
+          apiPopoverDesc.textContent = 'GET /health failed. Displaying localStorage & sample preview records only.';
+          apiBanner.removeAttribute('hidden');
+          apiBannerText.innerHTML = 'FastAPI backend unreachable (<span class="font-mono text-mono-sm text-error">GET /health 503</span>). Showing browser-local &amp; sample preview records.';
+        } else {
+          apiDot.classList.add('bg-outline');
+          apiStatusText.textContent = 'API Disconnected · Local';
+          apiPopoverTag.textContent = 'Offline';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-outline';
+          apiPopoverDesc.textContent = 'No FastAPI backend connected. Displaying sample & browser localStorage records.';
+          apiBanner.removeAttribute('hidden');
+          apiBannerText.innerHTML = 'Backend API disconnected (<span class="font-mono text-mono-sm text-on-surface">GET /health</span>). Showing clearly labeled sample &amp; browser-local records; no cloud history database is claimed.';
+        }
+      }
+
+      apiBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = apiPopover.hasAttribute('hidden');
+        apiPopover.toggleAttribute('hidden', !isHidden);
+        apiBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!apiPopover.contains(e.target) && !apiBtn.contains(e.target)) {
+          apiPopover.setAttribute('hidden', '');
+          apiBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.querySelectorAll('.api-state-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setApiState(btn.dataset.setApi);
+          apiPopover.setAttribute('hidden', '');
+        });
+      });
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 2400);
+      }
+
+      // Filter & Sort Elements
+      const searchInput = document.getElementById('history-search');
+      const topbarSearch = document.getElementById('topbar-search');
+      const dateFilter = document.getElementById('date-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const confFilter = document.getElementById('confidence-filter');
+      const countFilter = document.getElementById('count-filter');
+      const sortSelect = document.getElementById('sort-select');
+      const pageSizeSelect = document.getElementById('page-size-select');
+
+      if (topbarSearch) {
+        topbarSearch.addEventListener('input', () => {
+          searchInput.value = topbarSearch.value;
+          currentPage = 1;
+          renderAll();
+        });
+      }
+
+      function getFilteredRecords() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const df = dateFilter.value;
+        const sf = statusFilter.value;
+        const cf = confFilter.value;
+        const cnt = countFilter.value;
+
+        let list = records.filter(r => {
+          const matchQ = !q || r.filename.toLowerCase().includes(q) || r.id.toLowerCase().includes(q) || r.road.toLowerCase().includes(q);
+          let matchDate = true;
+          if (df === 'today') matchDate = r.daysAgo === 0;
+          else if (df === '7d') matchDate = r.daysAgo <= 7;
+          else if (df === '30d') matchDate = r.daysAgo <= 30;
+
+          const matchStatus = sf === 'all' || r.status === sf;
+
+          let matchConf = true;
+          if (cf === 'high') matchConf = r.confidence !== null && r.confidence >= 94;
+          else if (cf === 'medium') matchConf = r.confidence !== null && r.confidence >= 85 && r.confidence < 94;
+          else if (cf === 'low') matchConf = r.confidence !== null && r.confidence < 85;
+
+          let matchCount = true;
+          if (cnt === 'multi') matchCount = r.potholes >= 2;
+          else if (cnt === 'single') matchCount = r.potholes === 1;
+          else if (cnt === 'none') matchCount = r.potholes === 0;
+
+          return matchQ && matchDate && matchStatus && matchConf && matchCount;
+        });
+
+        const sortBy = sortSelect.value;
+        list.sort((a, b) => {
+          if (sortBy === 'newest') return b.date.localeCompare(a.date);
+          if (sortBy === 'oldest') return a.date.localeCompare(b.date);
+          if (sortBy === 'confidence') return (b.confidence ?? -1) - (a.confidence ?? -1);
+          if (sortBy === 'potholes') return b.potholes - a.potholes;
+          return 0;
+        });
+
+        return list;
+      }
+
+      function statusBadgeHtml(status) {
+        if (status === 'successful') {
+          return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container/60 text-on-success-container border border-success/30 font-label text-label-sm">Successful</span>';
+        }
+        if (status === 'processing') {
+          return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container/25 text-secondary border border-secondary/30 font-label text-label-sm">Processing</span>';
+        }
+        return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container/50 text-on-error-container border border-error/40 font-label text-label-sm">Failed</span>';
+      }
+
+      function confBadgeHtml(conf) {
+        if (conf === null || conf === undefined) {
+          return '<span class="font-mono text-mono-sm text-outline">—</span>';
+        }
+        const cls = conf >= 94
+          ? 'bg-success-container/60 text-on-success-container border-success/30'
+          : 'bg-primary-container/25 text-primary border-primary/30';
+        return `<span class="px-2 py-0.5 rounded-full border font-mono text-mono-sm tabular-nums ${cls}">${conf.toFixed(1)}%</span>`;
+      }
+
+      function renderSummaryCards() {
+        const total = records.length;
+        const potholes = records.reduce((s, r) => s + (r.potholes || 0), 0);
+        const completed = records.filter(r => r.status === 'successful' && r.confidence !== null);
+        const avgConf = completed.length
+          ? (completed.reduce((s, r) => s + r.confidence, 0) / completed.length).toFixed(1) + '%'
+          : '—';
+        const successCount = records.filter(r => r.status === 'successful').length;
+        const rate = total ? ((successCount / total) * 100).toFixed(1) + '%' : '0%';
+
+        document.getElementById('sum-images').textContent = String(total);
+        document.getElementById('sum-potholes').textContent = String(potholes);
+        document.getElementById('sum-confidence').textContent = avgConf;
+        document.getElementById('sum-success').textContent = `${successCount} / ${total}`;
+        document.getElementById('sum-success-rate').textContent = rate;
+      }
+
+      function renderAnalytics(filtered) {
+        const activityEl = document.getElementById('chart-activity');
+        const confEl = document.getElementById('chart-confidence');
+        const byImgEl = document.getElementById('chart-by-image');
+
+        const slice = filtered.slice(0, 6);
+        const maxP = Math.max(1, ...slice.map(r => r.potholes));
+        activityEl.innerHTML = slice.length
+          ? slice.map(r => {
+              const h = Math.max(12, Math.round((r.potholes / maxP) * 96));
+              return `<div class="flex-1 flex flex-col items-center justify-end gap-1 group" title="${r.filename}: ${r.potholes} potholes">
+                <span class="font-mono text-mono-sm text-secondary opacity-80 group-hover:opacity-100 tabular-nums">${r.potholes}</span>
+                <div class="w-full max-w-[32px] rounded-t bg-primary-container/70 border border-secondary/40 group-hover:bg-secondary/60 transition-colors" style="height:${h}px"></div>
+              </div>`;
+            }).join('')
+          : '<span class="text-body-sm text-outline m-auto">No records in view</span>';
+
+        const withConf = filtered.filter(r => r.confidence !== null);
+        const totalC = Math.max(1, withConf.length);
+        const high = withConf.filter(r => r.confidence >= 94).length;
+        const med = withConf.filter(r => r.confidence >= 85 && r.confidence < 94).length;
+        const low = withConf.filter(r => r.confidence < 85).length;
+
+        const tiers = [
+          { label: 'High (≥ 94%)', count: high, pct: Math.round((high / totalC) * 100), color: 'bg-success' },
+          { label: 'Standard (85–93.9%)', count: med, pct: Math.round((med / totalC) * 100), color: 'bg-secondary' },
+          { label: 'Low (< 85%)', count: low, pct: Math.round((low / totalC) * 100), color: 'bg-warning' }
+        ];
+        confEl.innerHTML = tiers.map(t => `
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-on-surface-variant">${t.label}</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">${t.count}</span>
+            </div>
+            <div class="h-2 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="h-full rounded-full ${t.color}" style="width:${t.pct}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const topFrames = [...filtered].sort((a, b) => b.potholes - a.potholes).slice(0, 4);
+        const maxFrameP = Math.max(1, ...topFrames.map(r => r.potholes));
+        byImgEl.innerHTML = topFrames.length
+          ? topFrames.map(r => `
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2 text-body-sm">
+                <span class="font-mono text-mono-sm text-on-surface truncate">${r.filename}</span>
+                <span class="font-mono text-mono-sm text-secondary tabular-nums shrink-0">${r.potholes}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-primary-container" style="width:${Math.round((r.potholes / maxFrameP) * 100)}%"></div>
+              </div>
+            </div>
+          `).join('')
+          : '<span class="text-body-sm text-outline py-6 text-center">No frame data in view</span>';
+      }
+
+      function renderAll() {
+        renderSummaryCards();
+        const filtered = getFilteredRecords();
+        renderAnalytics(filtered);
+
+        const tbody = document.getElementById('history-tbody');
+        const mobileCards = document.getElementById('history-mobile-cards');
+        const emptyAll = document.getElementById('history-empty-all');
+        const noResults = document.getElementById('history-no-results');
+        const paginationBar = document.getElementById('pagination-bar');
+        const tableWrap = document.getElementById('table-scroll-wrap');
+
+        if (records.length === 0) {
+          tbody.innerHTML = '';
+          mobileCards.innerHTML = '';
+          tableWrap.classList.add('md:hidden');
+          emptyAll.removeAttribute('hidden');
+          noResults.setAttribute('hidden', '');
+          paginationBar.setAttribute('hidden', '');
+          return;
+        }
+
+        emptyAll.setAttribute('hidden', '');
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          mobileCards.innerHTML = '';
+          tableWrap.classList.add('md:hidden');
+          noResults.removeAttribute('hidden');
+          paginationBar.setAttribute('hidden', '');
+          return;
+        }
+
+        tableWrap.classList.remove('md:hidden');
+        noResults.setAttribute('hidden', '');
+        paginationBar.removeAttribute('hidden');
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+        tbody.innerHTML = pageItems.map(r => `
+          <tr class="hover:bg-surface-container-high/60 transition-colors duration-state-change">
+            <td class="px-3 py-gutter-sm">
+              <img src="${r.img}" alt="${r.filename} thumbnail" class="w-12 h-8 xl:w-14 xl:h-9 rounded-sm object-cover border border-outline-variant">
+            </td>
+            <td class="px-3 py-gutter-sm">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-mono-sm xl:text-mono-md text-on-surface">${r.filename}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-outline uppercase">${r.source}</span>
+                </div>
+                <span class="font-body text-body-sm text-outline">${r.road}</span>
+              </div>
+            </td>
+            <td class="px-3 py-gutter-sm font-mono text-mono-sm text-secondary tabular-nums whitespace-nowrap">${r.id}</td>
+            <td class="px-3 py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums">${r.potholes}</td>
+            <td class="px-3 py-gutter-sm whitespace-nowrap">${confBadgeHtml(r.confidence)}</td>
+            <td class="px-3 py-gutter-sm whitespace-nowrap">${statusBadgeHtml(r.status)}</td>
+            <td class="px-3 py-gutter-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">${r.date}</td>
+            <td class="px-3 py-gutter-sm text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1">
+                <button type="button" data-action="details" data-id="${r.id}" title="View Details" class="row-action-btn px-2 py-1 rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/50">Details</button>
+                <button type="button" data-action="original" data-id="${r.id}" title="View Original Image" class="row-action-btn w-7 h-7 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-secondary/40 inline-flex items-center justify-center"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">image</span></button>
+                <button type="button" data-action="annotated" data-id="${r.id}" title="View Annotated Image" class="row-action-btn w-7 h-7 rounded bg-surface-container-low text-secondary border border-outline-variant hover:border-secondary/40 inline-flex items-center justify-center"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">center_focus_strong</span></button>
+                <button type="button" data-action="download" data-id="${r.id}" title="Download Annotated Image" class="row-action-btn w-7 h-7 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-secondary/40 inline-flex items-center justify-center"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span></button>
+                <button type="button" data-action="delete" data-id="${r.id}" title="Delete Record" class="row-action-btn w-7 h-7 rounded bg-surface-container-low text-error border border-outline-variant hover:border-error/50 inline-flex items-center justify-center"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        mobileCards.innerHTML = pageItems.map(r => `
+          <article class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <img src="${r.img}" alt="${r.filename}" class="w-20 h-14 rounded-sm object-cover border border-outline-variant shrink-0">
+              <div class="flex flex-col min-w-0 flex-1">
+                <span class="font-mono text-mono-sm text-secondary">${r.id}</span>
+                <span class="font-mono text-mono-md text-on-surface truncate">${r.filename}</span>
+                <span class="font-body text-body-sm text-outline truncate">${r.road}</span>
+              </div>
+              ${statusBadgeHtml(r.status)}
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-on-surface-variant">Potholes: <strong class="font-mono text-on-surface">${r.potholes}</strong></span>
+              <div>${confBadgeHtml(r.confidence)}</div>
+              <span class="font-mono text-mono-sm text-outline">${r.date.split(' ')[0]}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+              <button type="button" data-action="details" data-id="${r.id}" class="row-action-btn px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant">View Details</button>
+              <button type="button" data-action="annotated" data-id="${r.id}" class="row-action-btn px-2.5 py-1 rounded bg-surface-container-low text-secondary font-label text-label-sm border border-outline-variant">Annotated</button>
+              <button type="button" data-action="download" data-id="${r.id}" class="row-action-btn px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm border border-outline-variant">Download</button>
+              <button type="button" data-action="delete" data-id="${r.id}" class="row-action-btn ml-auto px-2.5 py-1 rounded bg-surface-container-low text-error font-label text-label-sm border border-outline-variant">Delete</button>
+            </div>
+          </article>
+        `).join('');
+
+        // Pagination UI
+        const endIdx = Math.min(startIdx + pageItems.length, filtered.length);
+        document.getElementById('pagination-summary').textContent = `Showing ${startIdx + 1}–${endIdx} of ${filtered.length} records`;
+        document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+        document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+
+        const pageNums = document.getElementById('page-numbers');
+        pageNums.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+          <button type="button" data-page="${p}" class="page-num-btn w-7 h-7 rounded font-mono text-mono-sm border ${p === currentPage ? 'bg-primary-container text-on-primary-container border-primary/40' : 'bg-surface-container text-on-surface-variant border-outline-variant hover:text-on-surface'}">${p}</button>
+        `).join('');
+
+        pageNums.querySelectorAll('.page-num-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentPage = parseInt(btn.dataset.page, 10);
+            renderAll();
+          });
+        });
+
+        bindRowActions();
+      }
+
+      function bindRowActions() {
+        document.querySelectorAll('.row-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const action = btn.dataset.action;
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            if (action === 'details' || action === 'annotated') openDrawer(rec, 'annotated');
+            else if (action === 'original') openDrawer(rec, 'original');
+            else if (action === 'download') triggerDownload(rec, 'annotated');
+            else if (action === 'delete') openDeleteModal(rec);
+          });
+        });
+      }
+
+      // Drawer Logic
+      const drawer = document.getElementById('detail-drawer');
+      const tabAnnotated = document.getElementById('tab-annotated');
+      const tabOriginal = document.getElementById('tab-original');
+      const drawerBoxesLayer = document.getElementById('drawer-boxes-layer');
+
+      function setDrawerTab(tab) {
+        activeDrawerTab = tab;
+        const isAnn = tab === 'annotated';
+        tabAnnotated.className = `drawer-img-tab px-3 py-1 rounded-sm font-label text-label-sm ${isAnn ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface'}`;
+        tabOriginal.className = `drawer-img-tab px-3 py-1 rounded-sm font-label text-label-sm ${!isAnn ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface'}`;
+        tabAnnotated.setAttribute('aria-selected', String(isAnn));
+        tabOriginal.setAttribute('aria-selected', String(!isAnn));
+
+        if (!activeDrawerRecord || !isAnn || !activeDrawerRecord.boxes.length) {
+          drawerBoxesLayer.innerHTML = '';
+          return;
+        }
+        drawerBoxesLayer.innerHTML = activeDrawerRecord.boxes.map(b => `
+          <div class="absolute border-2 border-success rounded-sm bg-success/10" style="left:${b.pct.left}%;top:${b.pct.top}%;width:${b.pct.width}%;height:${b.pct.height}%;">
+            <span class="absolute -top-5 left-0 px-1.5 py-0.5 rounded-sm bg-success text-on-success font-mono text-mono-sm whitespace-nowrap">${b.cls} ${(b.conf / 100).toFixed(2)}</span>
+          </div>
+        `).join('');
+      }
+
+      function openDrawer(rec, tab) {
+        activeDrawerRecord = rec;
+        document.getElementById('drawer-det-id').textContent = rec.id;
+        document.getElementById('drawer-title').textContent = rec.filename;
+        document.getElementById('drawer-road').textContent = rec.road;
+        document.getElementById('drawer-dims').textContent = rec.dimensions;
+        document.getElementById('drawer-img').src = rec.img;
+        document.getElementById('drawer-count').textContent = String(rec.potholes);
+        document.getElementById('drawer-conf').textContent = rec.confidence !== null ? `${rec.confidence.toFixed(1)}%` : '—';
+        document.getElementById('drawer-time').textContent = rec.processingMs !== null ? `${rec.processingMs} ms` : '—';
+        document.getElementById('drawer-model').textContent = rec.model;
+        document.getElementById('drawer-date').textContent = rec.date;
+        document.getElementById('drawer-source-pill').textContent = rec.source === 'local' ? 'LOCAL STORAGE' : 'SAMPLE';
+
+        const statusPill = document.getElementById('drawer-status-pill');
+        statusPill.outerHTML = statusBadgeHtml(rec.status).replace('<span ', '<span id="drawer-status-pill" ');
+
+        const listEl = document.getElementById('drawer-detections-list');
+        if (!rec.boxes.length) {
+          listEl.innerHTML = '<div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm text-body-sm text-outline">No bounding boxes recorded for this frame.</div>';
+        } else {
+          listEl.innerHTML = rec.boxes.map(b => `
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2 py-0.5 rounded bg-success-container/60 text-on-success-container font-mono text-mono-sm">${b.id}</span>
+                <span class="font-body text-body-sm text-on-surface">${b.cls}</span>
+                <span class="font-mono text-mono-sm text-secondary tabular-nums">${b.conf.toFixed(1)}%</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-outline tabular-nums">[${b.coords.join(', ')}]</span>
+                <button type="button" data-coords="[${b.coords.join(', ')}]" class="copy-coord-btn px-2 py-1 rounded bg-surface-container-high text-secondary font-label text-label-sm border border-outline-variant hover:border-secondary/40">Copy</button>
+              </div>
+            </div>
+          `).join('');
+          listEl.querySelectorAll('.copy-coord-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              navigator.clipboard?.writeText(btn.dataset.coords).catch(() => {});
+              showToast(`Copied coordinates ${btn.dataset.coords}`);
+            });
+          });
+        }
+
+        setDrawerTab(tab || 'annotated');
+        drawer.removeAttribute('hidden');
+      }
+
+      tabAnnotated.addEventListener('click', () => setDrawerTab('annotated'));
+      tabOriginal.addEventListener('click', () => setDrawerTab('original'));
+      document.getElementById('close-drawer').addEventListener('click', () => drawer.setAttribute('hidden', ''));
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.setAttribute('hidden', ''); });
+
+      function triggerDownload(rec, kind) {
+        const a = document.createElement('a');
+        a.href = rec.img;
+        a.download = `${kind}_${rec.filename}`;
+        a.click();
+        showToast(`Prepared ${kind} image download for ${rec.filename}`);
+      }
+
+      document.getElementById('drawer-copy-all').addEventListener('click', () => {
+        if (!activeDrawerRecord || !activeDrawerRecord.boxes.length) return showToast('No coordinates to copy.');
+        const text = activeDrawerRecord.boxes.map(b => `${b.id}: [${b.coords.join(', ')}] (${b.conf}%)`).join('\n');
+        navigator.clipboard?.writeText(text).catch(() => {});
+        showToast('Copied all bounding box coordinates.');
+      });
+      document.getElementById('drawer-download-orig').addEventListener('click', () => activeDrawerRecord && triggerDownload(activeDrawerRecord, 'original'));
+      document.getElementById('drawer-download-ann').addEventListener('click', () => activeDrawerRecord && triggerDownload(activeDrawerRecord, 'annotated'));
+
+      // Delete Confirmation Modal
+      const deleteModal = document.getElementById('delete-modal');
+      function openDeleteModal(rec) {
+        pendingDeleteId = rec.id;
+        document.getElementById('delete-modal-desc').textContent = `Remove "${rec.filename}" (${rec.id}) from browser localStorage history?`;
+        deleteModal.removeAttribute('hidden');
+      }
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+        pendingDeleteId = null;
+        deleteModal.setAttribute('hidden', '');
+      });
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          records = records.filter(r => r.id !== pendingDeleteId);
+          saveRecords(records);
+          showToast(`Deleted record ${pendingDeleteId}`);
+          pendingDeleteId = null;
+          renderAll();
+        }
+        deleteModal.setAttribute('hidden', '');
+      });
+
+      // Clear Filters & Reset Samples
+      function clearAllFilters() {
+        searchInput.value = '';
+        if (topbarSearch) topbarSearch.value = '';
+        dateFilter.value = 'all';
+        statusFilter.value = 'all';
+        confFilter.value = 'all';
+        countFilter.value = 'all';
+        sortSelect.value = 'newest';
+        currentPage = 1;
+        renderAll();
+      }
+      document.getElementById('clear-filters-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('no-results-clear-btn').addEventListener('click', clearAllFilters);
+
+      function resetSampleData() {
+        records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+        saveRecords(records);
+        setHistoryState('sample');
+        showToast('Restored sample detection records.');
+      }
+      document.getElementById('reset-sample-btn').addEventListener('click', resetSampleData);
+      document.getElementById('empty-restore-btn').addEventListener('click', resetSampleData);
+
+      // Mobile Filters Toggle
+      const toggleFiltersBtn = document.getElementById('toggle-filters-btn');
+      const filterGrid = document.getElementById('filter-controls-grid');
+      toggleFiltersBtn.addEventListener('click', () => {
+        const hidden = filterGrid.classList.toggle('hidden');
+        toggleFiltersBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+
+      // Pagination & Filter Listeners
+      [searchInput, dateFilter, statusFilter, confFilter, countFilter, sortSelect].forEach(el => {
+        el.addEventListener('input', () => { currentPage = 1; renderAll(); });
+        el.addEventListener('change', () => { currentPage = 1; renderAll(); });
+      });
+      pageSizeSelect.addEventListener('change', () => {
+        pageSize = parseInt(pageSizeSelect.value, 10) || 5;
+        currentPage = 1;
+        renderAll();
+      });
+      document.getElementById('prev-page-btn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderAll(); } });
+      document.getElementById('next-page-btn').addEventListener('click', () => { currentPage++; renderAll(); });
+
+      // Prototype State Switcher (Sample / Loading / Empty / API Error)
+      const loadingEl = document.getElementById('history-loading');
+      function setHistoryState(state) {
+        document.querySelectorAll('.history-state-btn').forEach(btn => {
+          const active = btn.dataset.historyState === state;
+          btn.className = `history-state-btn px-2 py-1 rounded-sm font-label text-label-sm ${active ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface'}`;
+        });
+        loadingEl.setAttribute('hidden', '');
+        if (state === 'loading') {
+          loadingEl.removeAttribute('hidden');
+          document.getElementById('history-tbody').innerHTML = '';
+          document.getElementById('history-mobile-cards').innerHTML = '';
+          document.getElementById('pagination-bar').setAttribute('hidden', '');
+        } else if (state === 'empty') {
+          records = [];
+          setApiState('disconnected');
+          renderAll();
+        } else if (state === 'api-error') {
+          if (records.length === 0) records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+          setApiState('error');
+          renderAll();
+        } else {
+          if (records.length === 0) records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+          setApiState('disconnected');
+          renderAll();
+        }
+      }
+      document.querySelectorAll('.history-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => setHistoryState(btn.dataset.historyState));
+      });
+
+      // Initialize
+      setApiState('disconnected');
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

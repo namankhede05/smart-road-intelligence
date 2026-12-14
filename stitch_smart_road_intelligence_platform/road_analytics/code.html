@@ -1,0 +1,1291 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Analytics — Smart Road Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'background': '#0F131D',
+        'on-background': '#DFE2F1',
+        'surface': '#0F131D',
+        'surface-dim': '#0A0E18',
+        'surface-bright': '#353944',
+        'surface-container-lowest': '#0A0E18',
+        'surface-container-low': '#171B26',
+        'surface-container': '#1C1F2A',
+        'surface-container-high': '#262A35',
+        'surface-container-highest': '#313540',
+        'on-surface': '#DFE2F1',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#2C303D',
+        'inverse-surface': '#DFE2F1',
+        'inverse-on-surface': '#2C303B',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .animate-enter { animation: fadeSlideUp 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-delay-1 { animation-delay: 50ms; }
+    .animate-delay-2 { animation-delay: 100ms; }
+    .animate-delay-3 { animation-delay: 150ms; }
+    .skeleton-bar { animation: skeletonPulse 1.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .skeleton-bar { animation: none !important; }
+    }
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-brand-text { display: none; }
+    .sidebar-collapsed { width: 72px; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex bg-surface-dim relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-primary-container/10 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-secondary/5 blur-3xl"></div>
+    </div>
+
+    <!-- Tablet/Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-scrim/60 backdrop-blur-sm z-20 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-surface-container-low/95 backdrop-blur-md border-r border-outline-variant flex-col justify-between z-30 transition-[width,transform] duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-outline-variant">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19L9 5H15L20 19" stroke="#4CD7F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 7V10M12 13V17" stroke="#B4C5FF" stroke-width="1.75" stroke-linecap="round"></path>
+                <circle cx="12" cy="12" r="2.2" fill="#2563EB" stroke="#4CD7F6" stroke-width="1.2"></circle>
+              </svg>
+            </div>
+            <div class="sidebar-brand-text flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Smart Road</span>
+              <span class="font-mono text-mono-sm text-secondary truncate" data-design-text-token="mono-sm">Intelligence · v8</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-sm flex flex-col gap-gutter-xs mt-gutter-sm">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../ai-detection-studio/AIDetectionStudio.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">radar</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">AI Detection Studio</span>
+          </a>
+          <a href="../detection-history/DetectionHistory.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">history</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Detection History</span>
+          </a>
+          <a href="../road-analytics/RoadAnalytics.html" aria-current="page" class="group relative flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container/20 text-on-primary-container border border-primary/30 transition-[transform,background-color,border-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Road Analytics</span>
+          </a>
+          <a href="../location-reports/LocationReports.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">location_on</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Location Reports</span>
+          </a>
+          <a href="../settings/Settings.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label rounded bg-surface-container/90 border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">MODEL ENGINE</span>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">YOLOv8m</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Inference GPU · Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col z-10">
+      <!-- Top Navbar -->
+      <header class="h-16 sticky top-0 z-20 bg-surface-container-low/80 backdrop-blur-md border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs text-body-sm text-outline min-w-0">
+            <span class="hidden sm:inline truncate" data-design-text-token="body-sm">Smart Road Intelligence</span>
+            <span class="hidden sm:inline" aria-hidden="true">/</span>
+            <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Road Analytics</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hidden md:flex relative items-center w-56 xl:w-64">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="topbar-search" type="search" placeholder="Search roads, frames..." aria-label="Search roads or frames" class="w-full rounded bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant pl-9 pr-gutter-sm py-1.5 font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change">
+          </div>
+
+          <!-- Interactive Backend API Connection Indicator (GET /health & GET /model_info) -->
+          <div class="relative">
+            <button id="api-status-btn" type="button" aria-expanded="false" aria-controls="api-status-popover" data-api-state="disconnected" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+              <span id="api-dot" class="w-2 h-2 rounded-full bg-outline shrink-0" aria-hidden="true"></span>
+              <span id="api-status-text" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Demo Mode · Local</span>
+              <span class="material-symbols-outlined text-[14px] text-outline" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="api-status-popover" hidden class="absolute right-0 mt-2 w-72 rounded-md bg-surface-container border border-outline-variant p-gutter-md shadow-xl z-40 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GET /health · /model_info</span>
+                <span id="api-popover-tag" class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Offline</span>
+              </div>
+              <p id="api-popover-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No FastAPI backend connected. Computing analytics from localStorage &amp; sample records.</p>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+                <span class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">Preview Mode</span>
+                <div class="grid grid-cols-2 gap-gutter-xs">
+                  <button type="button" data-set-api="connected" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-success hover:border-success/50">Live Backend</button>
+                  <button type="button" data-set-api="loading" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-secondary hover:border-secondary/50">Checking</button>
+                  <button type="button" data-set-api="disconnected" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-on-surface-variant hover:border-outline">Demo / Local</button>
+                  <button type="button" data-set-api="error" class="api-state-opt px-2 py-1 rounded bg-surface-container-low border border-outline-variant text-left font-label text-label-sm text-error hover:border-error/50">Refresh Error</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw53-s72WQ0N6Vw8g6e4GdjOiG_7OuLJ1h291of33aPKYsOvOFlbQAohJ1qYXltGUR03-ZCS58Frjl9nDdiq0pRUFU8mbfhxU-PcKO1QNrifs33FkVEkC2TqLOkoLh4ALJNzfYYWq4VFWTCR6MC3rLbAIkn8wEr5RdbfQf6OL3JrKLUc1FjpvyBYiXClhWGbLuVf9k2A0HrT_HCrBr8XmFiUZilw9rm_ATmTxIY01Vba1AjNTC3JuUvQ" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-secondary/40">
+            <div class="hidden xl:flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Vance</span>
+              <span class="font-label text-label-sm text-outline truncate" data-design-text-token="label-sm">Lead Road Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Analytics Content -->
+      <main class="flex-1 p-gutter-md sm:p-gutter-lg xl:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Analytics Header -->
+        <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md animate-enter">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Road Analytics</h1>
+              <span id="analytics-mode-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span>SAMPLE DATA · LOCAL STORAGE</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aggregated YOLOv8 pothole trends, confidence histograms, and road-level severity derived from stored inspection records.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Prototype State Switcher -->
+            <div class="inline-flex flex-wrap rounded bg-surface-container border border-outline-variant p-1 gap-1" role="group" aria-label="Preview analytics state">
+              <button type="button" data-analytics-state="sample" class="analytics-state-btn px-2 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Sample</button>
+              <button type="button" data-analytics-state="loading" class="analytics-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Loading</button>
+              <button type="button" data-analytics-state="empty" class="analytics-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Empty</button>
+              <button type="button" data-analytics-state="error" class="analytics-state-btn px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Error</button>
+            </div>
+
+            <select id="header-date-range" aria-label="Date range" class="rounded bg-surface-container text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-label text-label-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <option value="all">All Time</option>
+              <option value="today">Today (Dec 14)</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+
+            <button id="refresh-analytics-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-surface-container text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span>Refresh Analytics</span>
+            </button>
+
+            <!-- Export Report Dropdown -->
+            <div class="relative">
+              <button id="export-menu-btn" type="button" aria-expanded="false" aria-controls="export-menu-popover" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/25 hover:bg-primary-container/90 transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span>Export Report</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="export-menu-popover" hidden class="absolute right-0 mt-2 w-52 rounded-md bg-surface-container border border-outline-variant p-1.5 shadow-xl z-40 flex flex-col gap-1">
+                <button type="button" data-export="pdf" class="export-opt-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left font-body text-body-sm text-on-surface hover:bg-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">picture_as_pdf</span>
+                  <span>PDF Report</span>
+                </button>
+                <button type="button" data-export="csv" class="export-opt-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left font-body text-body-sm text-on-surface hover:bg-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">table_view</span>
+                  <span>CSV Data</span>
+                </button>
+                <button type="button" data-export="summary" class="export-opt-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left font-body text-body-sm text-on-surface hover:bg-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">summarize</span>
+                  <span>Analytics Summary</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- API Disconnected / Refresh Failure Banner -->
+        <div id="api-disconnected-banner" role="status" class="rounded-md bg-surface-container/90 border border-outline-variant px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="api-banner-icon" class="material-symbols-outlined text-[18px] text-warning shrink-0" aria-hidden="true">cloud_off</span>
+            <span id="api-banner-text" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Demo / Local mode active. FastAPI exposes <span class="font-mono text-mono-sm text-on-surface">GET /health</span>, <span class="font-mono text-mono-sm text-on-surface">GET /model_info</span>, and <span class="font-mono text-mono-sm text-on-surface">POST /detect</span>; analytics are computed client-side from stored records.</span>
+          </div>
+          <a href="../settings/Settings.html" class="font-label text-label-sm text-secondary hover:underline whitespace-nowrap shrink-0">Backend Settings</a>
+        </div>
+
+        <!-- Secondary Filter Controls -->
+        <section aria-label="Analytics filters" class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-wrap items-end justify-between gap-gutter-sm animate-enter animate-delay-1">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm flex-1 min-w-[260px]">
+            <div class="flex flex-col gap-1">
+              <label for="road-filter" class="font-label text-label-sm text-outline">Road / Corridor</label>
+              <select id="road-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="all">All Roads</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="status-filter" class="font-label text-label-sm text-outline">Detection Status</label>
+              <select id="status-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="all">All Statuses</option>
+                <option value="successful">Successful</option>
+                <option value="processing">Processing</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="conf-filter" class="font-label text-label-sm text-outline">Confidence Threshold</label>
+              <select id="conf-filter" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="all">All Confidence Scores</option>
+                <option value="90">High (≥ 90%)</option>
+                <option value="80">Standard (80% – 89.9%)</option>
+                <option value="low">Below 80%</option>
+              </select>
+            </div>
+          </div>
+          <button id="reset-filters-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-on-surface hover:border-secondary/40 transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+            <span>Reset Filters</span>
+          </button>
+        </section>
+
+        <!-- Loading Skeletons -->
+        <section id="analytics-loading" hidden aria-busy="true" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <div class="h-28 rounded-md bg-surface-container-high skeleton-bar"></div>
+            <div class="h-28 rounded-md bg-surface-container-high skeleton-bar"></div>
+            <div class="h-28 rounded-md bg-surface-container-high skeleton-bar"></div>
+            <div class="h-28 rounded-md bg-surface-container-high skeleton-bar"></div>
+          </div>
+          <div class="h-64 rounded-md bg-surface-container-high skeleton-bar"></div>
+        </section>
+
+        <!-- Empty / No Matching Records State -->
+        <section id="analytics-empty" hidden class="rounded-md bg-surface-container/90 border border-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md">
+          <div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+            <span id="empty-icon" class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">analytics</span>
+          </div>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h2 id="empty-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No Analytics Data Available</h2>
+            <p id="empty-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Run road inspections in AI Detection Studio or reset filters to compute analytics from stored records.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <a href="../ai-detection-studio/AIDetectionStudio.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/25">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+              <span>Go to AI Detection Studio</span>
+            </a>
+            <button id="empty-action-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40">
+              Restore Sample Data
+            </button>
+          </div>
+        </section>
+
+        <!-- Main Analytics Dashboard Content -->
+        <div id="analytics-dashboard-body" class="flex flex-col gap-gutter-lg">
+          <!-- Four Dynamic KPI Cards -->
+          <section aria-label="Key analytics metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md animate-enter animate-delay-1">
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-outline truncate">Total Potholes Detected</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">crisis_alert</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="kpi-potholes" class="font-display text-headline-lg text-secondary tabular-nums">10</span>
+                <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm">SAMPLE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">Verified bounding boxes</span>
+            </article>
+
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-outline truncate">Total Images Analyzed</span>
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">photo_library</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="kpi-images" class="font-display text-headline-lg text-on-surface tabular-nums">6</span>
+                <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm">SAMPLE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">In current filter scope</span>
+            </article>
+
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-outline truncate">Average Confidence</span>
+                <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">verified</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="kpi-confidence" class="font-display text-headline-lg text-on-surface tabular-nums">92.5%</span>
+                <span class="px-1.5 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm">SAMPLE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">Mean YOLOv8m score</span>
+            </article>
+
+            <article class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:border-secondary/40 transition-[transform,border-color] duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-outline truncate">Most Affected Road</span>
+                <span class="material-symbols-outlined text-[18px] text-warning shrink-0" aria-hidden="true">warning</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="kpi-top-road" class="font-title text-title-md text-on-surface truncate">Oakridge Ave &amp; 4th St</span>
+                <span id="kpi-top-road-count" class="px-1.5 py-0.5 rounded bg-primary-container/30 text-secondary font-mono text-mono-sm shrink-0">4</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">Highest pothole density</span>
+            </article>
+          </section>
+
+          <!-- Detection Trend Analysis (Large Interactive Line Chart) -->
+          <section class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md animate-enter animate-delay-2">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pothole Detection Trends</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm">SAMPLE</span>
+                </div>
+                <p id="trend-subtitle" class="font-body text-body-sm text-on-surface-variant">Daily pothole detections aggregated from stored inspection frames</p>
+              </div>
+
+              <div class="inline-flex rounded bg-surface-container-low border border-outline-variant p-1 gap-1 self-start sm:self-auto" role="group" aria-label="Trend granularity">
+                <button type="button" data-granularity="daily" class="granularity-btn px-3 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Daily</button>
+                <button type="button" data-granularity="weekly" class="granularity-btn px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Weekly</button>
+                <button type="button" data-granularity="monthly" class="granularity-btn px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Monthly</button>
+              </div>
+            </header>
+
+            <div class="relative w-full h-64">
+              <svg id="trend-svg" viewBox="0 0 760 220" class="w-full h-full overflow-visible" role="img" aria-label="Pothole detection trends chart"></svg>
+              <div id="trend-tooltip" hidden class="pointer-events-none absolute z-20 rounded bg-surface-container-high border border-secondary/40 px-3 py-2 shadow-xl text-body-sm">
+                <div id="trend-tt-label" class="font-mono text-mono-sm text-secondary"></div>
+                <div id="trend-tt-val" class="font-title text-title-md text-on-surface"></div>
+                <div id="trend-tt-sub" class="font-body text-body-sm text-outline"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Road-Wise Analytics + Confidence Distribution + Status Donut -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch animate-enter animate-delay-2">
+            <!-- Road-Wise Horizontal Bar Chart (5 cols) -->
+            <article class="lg:col-span-5 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Potholes by Road</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Click any road bar to inspect details</p>
+                </div>
+                <select id="road-sort-select" aria-label="Sort roads" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-2 py-1 font-label text-label-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="highest">Highest Potholes</option>
+                  <option value="lowest">Lowest Potholes</option>
+                  <option value="name">Road Name</option>
+                </select>
+              </header>
+              <div id="road-bars-container" class="flex flex-col gap-gutter-sm"></div>
+            </article>
+
+            <!-- Confidence Distribution Histogram (4 cols) -->
+            <article class="lg:col-span-4 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Confidence Distribution</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Detection score buckets (0–100%)</p>
+                </div>
+                <span id="conf-hist-total" class="font-mono text-mono-sm text-secondary shrink-0">n = 10</span>
+              </header>
+              <div id="conf-hist-container" class="flex-1 flex items-end gap-2 pt-4 pb-1 min-h-[180px] border-b border-outline-variant"></div>
+              <div class="grid grid-cols-6 gap-1 text-center font-mono text-mono-sm text-outline">
+                <span>0-50</span>
+                <span>50-60</span>
+                <span>60-70</span>
+                <span>70-80</span>
+                <span>80-90</span>
+                <span>90-100</span>
+              </div>
+            </article>
+
+            <!-- Detection Status Donut Chart (3 cols) -->
+            <article class="lg:col-span-3 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Detection Status</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Sample vs local breakdown</p>
+              </header>
+              <div class="flex items-center justify-center py-2">
+                <div class="relative w-36 h-36">
+                  <svg id="status-donut-svg" viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="Detection status donut chart"></svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span id="donut-total" class="font-display text-headline-md text-on-surface tabular-nums">6</span>
+                    <span class="font-label text-label-sm text-outline">Records</span>
+                  </div>
+                </div>
+              </div>
+              <div id="status-legend" class="flex flex-col gap-1.5 text-body-sm"></div>
+            </article>
+          </section>
+
+          <!-- Most Affected Roads Ranking Table -->
+          <section class="rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant overflow-hidden animate-enter animate-delay-3">
+            <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Most Affected Roads</h2>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-label text-label-sm">SAMPLE PREVIEW</span>
+              </div>
+              <span class="font-body text-body-sm text-outline">Click any row to inspect road detections</span>
+            </header>
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-outline">Rank</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-outline">Road Name</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-outline">Total Potholes</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-outline">Images Analyzed</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-outline">Avg Confidence</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-outline">Last Detection</th>
+                  </tr>
+                </thead>
+                <tbody id="affected-roads-tbody" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Road Detail Modal -->
+  <div id="road-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="road-modal-title" class="fixed inset-0 z-50 bg-scrim/75 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xl rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+      <header class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-secondary">ROAD ANALYTICS DETAIL · SAMPLE</span>
+          <h2 id="road-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Road Name</h2>
+        </div>
+        <button id="close-road-modal" type="button" aria-label="Close road details" class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Potholes</span>
+          <span id="rm-potholes" class="font-mono text-mono-md text-secondary tabular-nums">0</span>
+        </div>
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Frames</span>
+          <span id="rm-frames" class="font-mono text-mono-md text-on-surface tabular-nums">0</span>
+        </div>
+        <div class="rounded bg-surface-container-low p-gutter-sm border border-outline-variant">
+          <span class="font-label text-label-sm text-outline block">Avg Confidence</span>
+          <span id="rm-conf" class="font-mono text-mono-md text-success tabular-nums">—</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface">Recorded Inspection Frames</span>
+        <div id="rm-frames-list" class="flex flex-col gap-gutter-xs"></div>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+        <a href="../detection-history/DetectionHistory.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/25">View in Detection History</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 rounded-md bg-surface-container-high border border-secondary/40 px-gutter-md py-gutter-sm shadow-xl flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-body text-body-sm text-on-surface">Action completed.</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sri_detection_history_v1';
+
+      const SAMPLE_RECORDS = [
+        {
+          id: 'DET-2026-8821',
+          filename: 'cam04_frame_8821.jpg',
+          road: 'I-95 Northbound · Mile 42',
+          potholes: 2,
+          confidence: 93.5,
+          status: 'successful',
+          date: '2026-12-14 09:14:22',
+          daysAgo: 0,
+          source: 'sample',
+          boxScores: [96.0, 91.0]
+        },
+        {
+          id: 'DET-2026-8819',
+          filename: 'hwy101_sec_09.jpg',
+          road: 'US-101 Arterial · Exit 18',
+          potholes: 1,
+          confidence: 96.2,
+          status: 'successful',
+          date: '2026-12-14 08:52:10',
+          daysAgo: 0,
+          source: 'sample',
+          boxScores: [96.2]
+        },
+        {
+          id: 'DET-2026-8814',
+          filename: 'oakridge_int_112.png',
+          road: 'Oakridge Ave & 4th St',
+          potholes: 4,
+          confidence: 91.8,
+          status: 'successful',
+          date: '2026-12-12 16:19:05',
+          daysAgo: 2,
+          source: 'sample',
+          boxScores: [94.1, 92.4, 88.8, 79.9]
+        },
+        {
+          id: 'DET-2026-8808',
+          filename: 'bridge_deck_04.jpg',
+          road: 'Harbor Span Bridge · East',
+          potholes: 3,
+          confidence: 88.4,
+          status: 'successful',
+          date: '2026-12-09 11:45:33',
+          daysAgo: 5,
+          source: 'sample',
+          boxScores: [90.2, 88.1, 76.9]
+        },
+        {
+          id: 'DET-2026-8803',
+          filename: 'corridor_west_02.jpg',
+          road: 'West Loop · Sector 7',
+          potholes: 0,
+          confidence: null,
+          status: 'processing',
+          date: '2026-12-14 09:40:00',
+          daysAgo: 0,
+          source: 'local',
+          boxScores: []
+        },
+        {
+          id: 'DET-2026-8799',
+          filename: 'tunnel_entry_corrupt.png',
+          road: 'Midtown Tunnel · Lane 2',
+          potholes: 0,
+          confidence: null,
+          status: 'failed',
+          date: '2026-12-02 14:11:48',
+          daysAgo: 12,
+          source: 'sample',
+          boxScores: []
+        }
+      ];
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) {
+              return parsed.map(r => ({
+                ...r,
+                boxScores: r.boxScores || (r.boxes ? r.boxes.map(b => b.conf) : [])
+              }));
+            }
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+      }
+
+      let records = loadRecords();
+      let trendGranularity = 'daily';
+
+      // Sidebar & Mobile Drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const toggle = document.getElementById('sidebar-toggle');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      if (toggle && sidebar) toggle.addEventListener('click', () => sidebar.classList.toggle('sidebar-collapsed'));
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('hidden');
+        sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'flex');
+        sidebarBackdrop.removeAttribute('hidden');
+      });
+      if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
+        sidebarBackdrop.setAttribute('hidden', '');
+      });
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 2500);
+      }
+
+      // API Status Popover
+      const apiBtn = document.getElementById('api-status-btn');
+      const apiPopover = document.getElementById('api-status-popover');
+      const apiDot = document.getElementById('api-dot');
+      const apiStatusText = document.getElementById('api-status-text');
+      const apiPopoverTag = document.getElementById('api-popover-tag');
+      const apiPopoverDesc = document.getElementById('api-popover-desc');
+      const apiBanner = document.getElementById('api-disconnected-banner');
+      const apiBannerText = document.getElementById('api-banner-text');
+
+      function setApiState(state) {
+        apiBtn.dataset.apiState = state;
+        apiDot.className = 'w-2 h-2 rounded-full shrink-0';
+        if (state === 'connected') {
+          apiDot.classList.add('bg-success');
+          apiStatusText.textContent = 'Live Backend · 24ms';
+          apiPopoverTag.textContent = '200 OK';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-success';
+          apiPopoverDesc.textContent = 'FastAPI GET /health & GET /model_info reachable. Analytics aggregate local stored detections.';
+          apiBanner.setAttribute('hidden', '');
+        } else if (state === 'loading') {
+          apiDot.classList.add('bg-secondary', 'animate-pulse');
+          apiStatusText.textContent = 'Checking /health...';
+          apiPopoverTag.textContent = 'Probing';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-secondary';
+          apiPopoverDesc.textContent = 'Probing FastAPI GET /health and GET /model_info...';
+          apiBanner.removeAttribute('hidden');
+        } else if (state === 'error') {
+          apiDot.classList.add('bg-error');
+          apiStatusText.textContent = 'Refresh Error · 503';
+          apiPopoverTag.textContent = 'Failed';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-error';
+          apiPopoverDesc.textContent = 'Failed to reach FastAPI /health. Showing cached sample & localStorage records.';
+          apiBanner.removeAttribute('hidden');
+          apiBannerText.innerHTML = 'Refresh failed (<span class="font-mono text-mono-sm text-error">GET /health 503</span>). Displaying cached sample &amp; browser-local records.';
+        } else {
+          apiDot.classList.add('bg-outline');
+          apiStatusText.textContent = 'Demo Mode · Local';
+          apiPopoverTag.textContent = 'Offline';
+          apiPopoverTag.className = 'font-mono text-mono-sm text-outline';
+          apiPopoverDesc.textContent = 'No FastAPI backend connected. Computing analytics from localStorage & sample records.';
+          apiBanner.removeAttribute('hidden');
+          apiBannerText.innerHTML = 'Demo / Local mode active. FastAPI exposes <span class="font-mono text-mono-sm text-on-surface">GET /health</span>, <span class="font-mono text-mono-sm text-on-surface">GET /model_info</span>, and <span class="font-mono text-mono-sm text-on-surface">POST /detect</span>; analytics are computed client-side from stored records.';
+        }
+      }
+
+      apiBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = apiPopover.hasAttribute('hidden');
+        apiPopover.toggleAttribute('hidden', !isHidden);
+        apiBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!apiPopover.contains(e.target) && !apiBtn.contains(e.target)) {
+          apiPopover.setAttribute('hidden', '');
+          apiBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.querySelectorAll('.api-state-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setApiState(btn.dataset.setApi);
+          apiPopover.setAttribute('hidden', '');
+        });
+      });
+
+      // Populate Road Filter Options
+      const roadFilter = document.getElementById('road-filter');
+      function populateRoadOptions() {
+        const current = roadFilter.value;
+        const uniqueRoads = [...new Set(records.map(r => r.road))].sort();
+        roadFilter.innerHTML = '<option value="all">All Roads</option>' +
+          uniqueRoads.map(rd => `<option value="${rd}">${rd}</option>`).join('');
+        if (uniqueRoads.includes(current)) roadFilter.value = current;
+      }
+
+      // Filters
+      const dateRangeEl = document.getElementById('header-date-range');
+      const statusFilterEl = document.getElementById('status-filter');
+      const confFilterEl = document.getElementById('conf-filter');
+      const roadSortEl = document.getElementById('road-sort-select');
+      const topbarSearch = document.getElementById('topbar-search');
+
+      function getFilteredRecords() {
+        const dr = dateRangeEl.value;
+        const rd = roadFilter.value;
+        const st = statusFilterEl.value;
+        const cf = confFilterEl.value;
+        const q = (topbarSearch?.value || '').trim().toLowerCase();
+
+        return records.filter(r => {
+          let okDate = true;
+          if (dr === 'today') okDate = r.daysAgo === 0;
+          else if (dr === '7d') okDate = r.daysAgo <= 7;
+          else if (dr === '30d') okDate = r.daysAgo <= 30;
+
+          const okRoad = rd === 'all' || r.road === rd;
+          const okStatus = st === 'all' || r.status === st;
+          let okConf = true;
+          if (cf === '90') okConf = r.confidence !== null && r.confidence >= 90;
+          else if (cf === '80') okConf = r.confidence !== null && r.confidence >= 80 && r.confidence < 90;
+          else if (cf === 'low') okConf = r.confidence !== null && r.confidence < 80;
+
+          const okQ = !q || r.road.toLowerCase().includes(q) || r.filename.toLowerCase().includes(q);
+          return okDate && okRoad && okStatus && okConf && okQ;
+        });
+      }
+
+      function aggregateRoads(list) {
+        const map = new Map();
+        list.forEach(r => {
+          if (!map.has(r.road)) {
+            map.set(r.road, { road: r.road, potholes: 0, images: 0, confSum: 0, confCount: 0, lastDate: r.date, frames: [] });
+          }
+          const entry = map.get(r.road);
+          entry.potholes += r.potholes || 0;
+          entry.images += 1;
+          if (r.confidence !== null && r.confidence !== undefined) {
+            entry.confSum += r.confidence;
+            entry.confCount += 1;
+          }
+          if (r.date > entry.lastDate) entry.lastDate = r.date;
+          entry.frames.push(r);
+        });
+        return [...map.values()].map(e => ({
+          ...e,
+          avgConf: e.confCount ? e.confSum / e.confCount : null
+        }));
+      }
+
+      function renderKPIs(list, roadAgg) {
+        const totalPotholes = list.reduce((s, r) => s + (r.potholes || 0), 0);
+        const totalImages = list.length;
+        const completed = list.filter(r => r.confidence !== null && r.confidence !== undefined);
+        const avgConf = completed.length
+          ? (completed.reduce((s, r) => s + r.confidence, 0) / completed.length).toFixed(1) + '%'
+          : '—';
+
+        const sortedRoads = [...roadAgg].sort((a, b) => b.potholes - a.potholes);
+        const topRoad = sortedRoads[0];
+
+        document.getElementById('kpi-potholes').textContent = String(totalPotholes);
+        document.getElementById('kpi-images').textContent = String(totalImages);
+        document.getElementById('kpi-confidence').textContent = avgConf;
+        document.getElementById('kpi-top-road').textContent = topRoad ? topRoad.road : '—';
+        document.getElementById('kpi-top-road-count').textContent = topRoad ? `${topRoad.potholes}` : '0';
+      }
+
+      function renderTrendChart(list) {
+        const svg = document.getElementById('trend-svg');
+        const tooltip = document.getElementById('trend-tooltip');
+        const subtitle = document.getElementById('trend-subtitle');
+
+        // Build buckets from filtered records
+        const bucketMap = new Map();
+        list.forEach(r => {
+          const day = r.date.split(' ')[0];
+          let key = day;
+          if (trendGranularity === 'weekly') {
+            const dNum = parseInt(day.split('-')[2], 10);
+            key = dNum >= 8 ? 'Dec W2' : 'Dec W1';
+          } else if (trendGranularity === 'monthly') {
+            key = day.slice(0, 7);
+          }
+          if (!bucketMap.has(key)) bucketMap.set(key, { label: key, potholes: 0, frames: 0 });
+          const b = bucketMap.get(key);
+          b.potholes += r.potholes || 0;
+          b.frames += 1;
+        });
+
+        const points = [...bucketMap.values()].sort((a, b) => a.label.localeCompare(b.label));
+        subtitle.textContent = `${trendGranularity.charAt(0).toUpperCase() + trendGranularity.slice(1)} pothole detections aggregated from ${list.length} stored frames`;
+
+        if (!points.length) {
+          svg.innerHTML = '';
+          return;
+        }
+
+        const maxY = Math.max(4, ...points.map(p => p.potholes));
+        const left = 44, right = 730, top = 20, bottom = 175;
+        const stepX = points.length > 1 ? (right - left) / (points.length - 1) : 0;
+
+        const coords = points.map((p, idx) => {
+          const x = points.length === 1 ? (left + right) / 2 : left + idx * stepX;
+          const y = bottom - (p.potholes / maxY) * (bottom - top);
+          return { ...p, x, y };
+        });
+
+        const gridLines = [0, 0.33, 0.66, 1].map(f => {
+          const y = bottom - f * (bottom - top);
+          const val = Math.round(f * maxY);
+          return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#2C303D" stroke-dasharray="3 3"/>
+                  <text x="8" y="${y + 4}" fill="#8D90A0" font-family="Spline Sans Mono" font-size="11">${val}</text>`;
+        }).join('');
+
+        const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+        const areaD = coords.length > 1
+          ? `${pathD} L ${coords[coords.length - 1].x} ${bottom} L ${coords[0].x} ${bottom} Z`
+          : '';
+
+        const xLabels = coords.map(c => `<text x="${c.x}" y="202" fill="#8D90A0" font-family="Spline Sans Mono" font-size="11" text-anchor="middle">${c.label}</text>`).join('');
+        const dots = coords.map((c, i) => `
+          <circle cx="${c.x}" cy="${c.y}" r="5" fill="#0F131D" stroke="#4CD7F6" stroke-width="2.5" class="trend-pt cursor-pointer" data-idx="${i}"/>
+        `).join('');
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4CD7F6" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#4CD7F6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${areaD ? `<path d="${areaD}" fill="url(#trendGrad)"/>` : ''}
+          ${coords.length > 1 ? `<path d="${pathD}" fill="none" stroke="#4CD7F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+          ${xLabels}
+          ${dots}
+        `;
+
+        svg.querySelectorAll('.trend-pt').forEach(pt => {
+          pt.addEventListener('mouseenter', (e) => {
+            const c = coords[parseInt(pt.dataset.idx, 10)];
+            document.getElementById('trend-tt-label').textContent = c.label;
+            document.getElementById('trend-tt-val').textContent = `${c.potholes} potholes`;
+            document.getElementById('trend-tt-sub').textContent = `${c.frames} analyzed frame(s)`;
+            tooltip.style.left = `${Math.min(82, (c.x / 760) * 100)}%`;
+            tooltip.style.top = `${Math.max(5, (c.y / 220) * 100 - 22)}%`;
+            tooltip.removeAttribute('hidden');
+          });
+          pt.addEventListener('mouseleave', () => tooltip.setAttribute('hidden', ''));
+        });
+      }
+
+      function renderRoadBars(roadAgg) {
+        const container = document.getElementById('road-bars-container');
+        const sortBy = roadSortEl.value;
+        const sorted = [...roadAgg].sort((a, b) => {
+          if (sortBy === 'highest') return b.potholes - a.potholes;
+          if (sortBy === 'lowest') return a.potholes - b.potholes;
+          return a.road.localeCompare(b.road);
+        });
+
+        const maxP = Math.max(1, ...sorted.map(r => r.potholes));
+        container.innerHTML = sorted.map(r => {
+          const pct = Math.round((r.potholes / maxP) * 100);
+          const confTxt = r.avgConf !== null ? `${r.avgConf.toFixed(1)}%` : '—';
+          return `
+            <button type="button" data-road="${r.road}" class="road-bar-btn text-left rounded bg-surface-container-low border border-outline-variant p-gutter-sm hover:border-secondary/50 transition-colors duration-state-change flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-on-surface truncate">${r.road}</span>
+                <span class="font-mono text-mono-sm text-secondary shrink-0 tabular-nums">${r.potholes} potholes</span>
+              </div>
+              <div class="h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+                <div class="h-full rounded-full bg-primary-container" style="width:${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-body-sm text-outline">
+                <span>${r.images} image(s)</span>
+                <span class="font-mono text-mono-sm">Avg conf: ${confTxt}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.road-bar-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const match = roadAgg.find(x => x.road === btn.dataset.road);
+            if (match) openRoadModal(match);
+          });
+        });
+      }
+
+      function renderConfidenceHistogram(list) {
+        const container = document.getElementById('conf-hist-container');
+        const scores = list.flatMap(r => r.boxScores && r.boxScores.length ? r.boxScores : (r.confidence !== null ? [r.confidence] : []));
+        document.getElementById('conf-hist-total').textContent = `n = ${scores.length}`;
+
+        const buckets = [
+          { label: '0–50%', count: scores.filter(s => s < 50).length },
+          { label: '50–60%', count: scores.filter(s => s >= 50 && s < 60).length },
+          { label: '60–70%', count: scores.filter(s => s >= 60 && s < 70).length },
+          { label: '70–80%', count: scores.filter(s => s >= 70 && s < 80).length },
+          { label: '80–90%', count: scores.filter(s => s >= 80 && s < 90).length },
+          { label: '90–100%', count: scores.filter(s => s >= 90).length }
+        ];
+
+        const maxB = Math.max(1, ...buckets.map(b => b.count));
+        container.innerHTML = buckets.map((b, i) => {
+          const h = b.count === 0 ? 6 : Math.max(16, Math.round((b.count / maxB) * 140));
+          const barColor = i >= 4 ? 'bg-secondary' : 'bg-primary-container';
+          return `
+            <div class="flex-1 flex flex-col items-center justify-end gap-1 group" title="${b.label}: ${b.count} detection(s)">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">${b.count}</span>
+              <div class="w-full rounded-t ${barColor} opacity-85 group-hover:opacity-100 transition-opacity" style="height:${h}px"></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderStatusDonut(list) {
+        const svg = document.getElementById('status-donut-svg');
+        const legend = document.getElementById('status-legend');
+        const total = list.length;
+        document.getElementById('donut-total').textContent = String(total);
+
+        const counts = {
+          successful: list.filter(r => r.status === 'successful').length,
+          processing: list.filter(r => r.status === 'processing').length,
+          failed: list.filter(r => r.status === 'failed').length
+        };
+
+        const segments = [
+          { key: 'successful', label: 'Successful', count: counts.successful, stroke: '#34D399', dot: 'bg-success' },
+          { key: 'processing', label: 'Processing', count: counts.processing, stroke: '#4CD7F6', dot: 'bg-secondary' },
+          { key: 'failed', label: 'Failed', count: counts.failed, stroke: '#FFB4AB', dot: 'bg-error' }
+        ];
+
+        const r = 46;
+        const c = 2 * Math.PI * r;
+        let offset = 0;
+
+        svg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#262A35" stroke-width="12"/>` +
+          segments.map(s => {
+            const frac = total ? s.count / total : 0;
+            const len = frac * c;
+            const el = len > 0
+              ? `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.stroke}" stroke-width="12" stroke-dasharray="${len} ${c - len}" stroke-dashoffset="${-offset}" stroke-linecap="butt"/>`
+              : '';
+            offset += len;
+            return el;
+          }).join('');
+
+        const localCount = list.filter(x => x.source === 'local').length;
+        const sampleCount = list.length - localCount;
+
+        legend.innerHTML = segments.map(s => {
+          const pct = total ? Math.round((s.count / total) * 100) : 0;
+          return `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${s.dot}"></span>
+                <span class="text-on-surface-variant">${s.label}</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">${s.count} (${pct}%)</span>
+            </div>
+          `;
+        }).join('') + `
+          <div class="pt-2 mt-1 border-t border-outline-variant flex items-center justify-between text-outline font-mono text-mono-sm">
+            <span>Sample: ${sampleCount}</span>
+            <span>Local: ${localCount}</span>
+          </div>
+        `;
+      }
+
+      function renderAffectedRoadsTable(roadAgg) {
+        const tbody = document.getElementById('affected-roads-tbody');
+        const sorted = [...roadAgg].sort((a, b) => b.potholes - a.potholes);
+
+        tbody.innerHTML = sorted.map((r, i) => `
+          <tr class="road-rank-row cursor-pointer hover:bg-surface-container-high/60 transition-colors duration-state-change" data-road="${r.road}">
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary tabular-nums">#${i + 1}</td>
+            <td class="px-gutter-md py-gutter-sm font-title text-title-md text-on-surface">${r.road}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums">${r.potholes}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">${r.images}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">${r.avgConf !== null ? r.avgConf.toFixed(1) + '%' : '—'}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">${r.lastDate}</td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.road-rank-row').forEach(row => {
+          row.addEventListener('click', () => {
+            const match = roadAgg.find(x => x.road === row.dataset.road);
+            if (match) openRoadModal(match);
+          });
+        });
+      }
+
+      // Road Detail Modal
+      const roadModal = document.getElementById('road-detail-modal');
+      function openRoadModal(roadData) {
+        document.getElementById('road-modal-title').textContent = roadData.road;
+        document.getElementById('rm-potholes').textContent = String(roadData.potholes);
+        document.getElementById('rm-frames').textContent = String(roadData.images);
+        document.getElementById('rm-conf').textContent = roadData.avgConf !== null ? `${roadData.avgConf.toFixed(1)}%` : '—';
+        document.getElementById('rm-frames-list').innerHTML = roadData.frames.map(f => `
+          <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between gap-2 text-body-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-mono-sm text-secondary">${f.id}</span>
+              <span class="font-mono text-mono-sm text-on-surface truncate">${f.filename}</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">${f.potholes} potholes</span>
+          </div>
+        `).join('');
+        roadModal.removeAttribute('hidden');
+      }
+      document.getElementById('close-road-modal').addEventListener('click', () => roadModal.setAttribute('hidden', ''));
+      roadModal.addEventListener('click', (e) => { if (e.target === roadModal) roadModal.setAttribute('hidden', ''); });
+
+      function renderAll() {
+        const filtered = getFilteredRecords();
+        const bodyEl = document.getElementById('analytics-dashboard-body');
+        const emptyEl = document.getElementById('analytics-empty');
+
+        if (!records.length || !filtered.length) {
+          bodyEl.setAttribute('hidden', '');
+          emptyEl.removeAttribute('hidden');
+          document.getElementById('empty-title').textContent = !records.length ? 'No Analytics Data Available' : 'No Matching Records';
+          document.getElementById('empty-desc').textContent = !records.length
+            ? 'Run road inspections in AI Detection Studio or restore sample preview records.'
+            : 'Adjust your road, status, or confidence filters to view analytics.';
+          document.getElementById('empty-action-btn').textContent = !records.length ? 'Restore Sample Data' : 'Reset Filters';
+          return;
+        }
+
+        emptyEl.setAttribute('hidden', '');
+        bodyEl.removeAttribute('hidden');
+
+        const roadAgg = aggregateRoads(filtered);
+        renderKPIs(filtered, roadAgg);
+        renderTrendChart(filtered);
+        renderRoadBars(roadAgg);
+        renderConfidenceHistogram(filtered);
+        renderStatusDonut(filtered);
+        renderAffectedRoadsTable(roadAgg);
+      }
+
+      // Segmented Granularity Controls
+      document.querySelectorAll('.granularity-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          trendGranularity = btn.dataset.granularity;
+          document.querySelectorAll('.granularity-btn').forEach(b => {
+            const active = b.dataset.granularity === trendGranularity;
+            b.className = `granularity-btn px-3 py-1 rounded-sm font-label text-label-sm ${active ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface'}`;
+          });
+          renderTrendChart(getFilteredRecords());
+        });
+      });
+
+      // Export Menu
+      const exportBtn = document.getElementById('export-menu-btn');
+      const exportPopover = document.getElementById('export-menu-popover');
+      exportBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = exportPopover.hasAttribute('hidden');
+        exportPopover.toggleAttribute('hidden', !isHidden);
+        exportBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!exportPopover.contains(e.target) && !exportBtn.contains(e.target)) {
+          exportPopover.setAttribute('hidden', '');
+          exportBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.querySelectorAll('.export-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.export;
+          exportPopover.setAttribute('hidden', '');
+          if (kind === 'csv') {
+            const rows = ['id,filename,road,potholes,confidence,status,date,source']
+              .concat(getFilteredRecords().map(r => `${r.id},${r.filename},"${r.road}",${r.potholes},${r.confidence ?? ''},${r.status},${r.date},${r.source}`));
+            const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'smart-road-analytics-sample.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported CSV analytics data.');
+          } else if (kind === 'pdf') {
+            showToast('Prepared PDF Analytics Report preview.');
+          } else {
+            showToast('Generated Analytics Summary snapshot.');
+          }
+        });
+      });
+
+      // Reset Filters & Refresh
+      function resetFilters() {
+        dateRangeEl.value = 'all';
+        roadFilter.value = 'all';
+        statusFilterEl.value = 'all';
+        confFilterEl.value = 'all';
+        if (topbarSearch) topbarSearch.value = '';
+        renderAll();
+      }
+      document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+      document.getElementById('empty-action-btn').addEventListener('click', () => {
+        if (!records.length) {
+          records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+          populateRoadOptions();
+          setAnalyticsState('sample');
+        } else {
+          resetFilters();
+        }
+      });
+
+      document.getElementById('refresh-analytics-btn').addEventListener('click', () => {
+        setAnalyticsState('loading');
+        setTimeout(() => {
+          records = loadRecords();
+          populateRoadOptions();
+          setAnalyticsState('sample');
+          showToast('Refreshed analytics from local stored records.');
+        }, 450);
+      });
+
+      // Prototype State Switcher
+      const loadingEl = document.getElementById('analytics-loading');
+      function setAnalyticsState(state) {
+        document.querySelectorAll('.analytics-state-btn').forEach(btn => {
+          const active = btn.dataset.analyticsState === state;
+          btn.className = `analytics-state-btn px-2 py-1 rounded-sm font-label text-label-sm ${active ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface'}`;
+        });
+        loadingEl.setAttribute('hidden', '');
+        if (state === 'loading') {
+          loadingEl.removeAttribute('hidden');
+          document.getElementById('analytics-dashboard-body').setAttribute('hidden', '');
+          document.getElementById('analytics-empty').setAttribute('hidden', '');
+        } else if (state === 'empty') {
+          records = [];
+          setApiState('disconnected');
+          renderAll();
+        } else if (state === 'error') {
+          if (!records.length) records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+          setApiState('error');
+          renderAll();
+        } else {
+          if (!records.length) records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+          setApiState('disconnected');
+          renderAll();
+        }
+      }
+      document.querySelectorAll('.analytics-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => setAnalyticsState(btn.dataset.analyticsState));
+      });
+
+      [dateRangeEl, roadFilter, statusFilterEl, confFilterEl, roadSortEl].forEach(el => {
+        el.addEventListener('change', renderAll);
+      });
+      if (topbarSearch) topbarSearch.addEventListener('input', renderAll);
+
+      // Initialize
+      populateRoadOptions();
+      setApiState('disconnected');
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

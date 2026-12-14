@@ -1,0 +1,880 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Smart Road Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#003640',
+        'secondary-container': '#03B5D3',
+        'on-secondary-container': '#00424E',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'background': '#0F131D',
+        'on-background': '#DFE2F1',
+        'surface': '#0F131D',
+        'surface-dim': '#0A0E18',
+        'surface-bright': '#353944',
+        'surface-container-lowest': '#0A0E18',
+        'surface-container-low': '#171B26',
+        'surface-container': '#1C1F2A',
+        'surface-container-high': '#262A35',
+        'surface-container-highest': '#313540',
+        'on-surface': '#DFE2F1',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#2C303D',
+        'inverse-surface': '#DFE2F1',
+        'inverse-on-surface': '#2C303B',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 1; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter { animation: none !important; }
+    }
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-brand-text { display: none; }
+    .sidebar-collapsed { width: 72px; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex bg-surface-dim relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-primary-container/10 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-secondary/5 blur-3xl"></div>
+    </div>
+
+    <!-- Mobile/Tablet Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-scrim/60 backdrop-blur-sm z-20 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-surface-container-low/95 backdrop-blur-md border-r border-outline-variant flex-col justify-between z-30 transition-[width,transform] duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-outline-variant">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19L9 5H15L20 19" stroke="#4CD7F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 7V10M12 13V17" stroke="#B4C5FF" stroke-width="1.75" stroke-linecap="round"></path>
+                <circle cx="12" cy="12" r="2.2" fill="#2563EB" stroke="#4CD7F6" stroke-width="1.2"></circle>
+              </svg>
+            </div>
+            <div class="sidebar-brand-text flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Smart Road</span>
+              <span class="font-mono text-mono-sm text-secondary truncate" data-design-text-token="mono-sm">Intelligence · v8</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-sm flex flex-col gap-gutter-xs mt-gutter-sm">
+          <a href="../overview-dashboard/OverviewDashboard.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../ai-detection-studio/AIDetectionStudio.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">radar</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">AI Detection Studio</span>
+          </a>
+          <a href="../detection-history/DetectionHistory.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">history</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Detection History</span>
+          </a>
+          <a href="../road-analytics/RoadAnalytics.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Road Analytics</span>
+          </a>
+          <a href="../location-reports/LocationReports.html" class="group flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high hover:translate-x-0.5 transition-[transform,background-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0 group-hover:text-secondary transition-colors duration-state-change" aria-hidden="true">location_on</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Location Reports</span>
+          </a>
+          <a href="../settings/Settings.html" aria-current="page" class="group relative flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container/20 text-on-primary-container border border-primary/30 transition-[transform,background-color,border-color,color] duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label rounded bg-surface-container/90 border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">MODEL ENGINE</span>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">YOLOv8m</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Inference GPU · Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col z-10">
+      <!-- Top Navbar -->
+      <header class="h-16 sticky top-0 z-20 bg-surface-container-low/80 backdrop-blur-md border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs text-body-sm text-outline truncate">
+            <span class="hidden sm:inline" data-design-text-token="body-sm">Smart Road Intelligence</span>
+            <span class="hidden sm:inline" aria-hidden="true">/</span>
+            <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Settings</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <div class="hidden md:flex relative items-center w-56 lg:w-64">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="navbar-search" type="search" placeholder="Filter settings..." aria-label="Filter settings sections" class="w-full rounded bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant pl-9 pr-gutter-sm py-1.5 font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors duration-state-change">
+          </div>
+
+          <span id="nav-api-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant">
+            <span id="nav-api-dot" class="w-2 h-2 rounded-full bg-outline shrink-0" aria-hidden="true"></span>
+            <span id="nav-api-text" class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">API Disconnected · Local</span>
+          </span>
+
+          <button id="nav-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw53-s72WQ0N6Vw8g6e4GdjOiG_7OuLJ1h291of33aPKYsOvOFlbQAohJ1qYXltGUR03-ZCS58Frjl9nDdiq0pRUFU8mbfhxU-PcKO1QNrifs33FkVEkC2TqLOkoLh4ALJNzfYYWq4VFWTCR6MC3rLbAIkn8wEr5RdbfQf6OL3JrKLUc1FjpvyBYiXClhWGbLuVf9k2A0HrT_HCrBr8XmFiUZilw9rm_ATmTxIY01Vba1AjNTC3JuUvQ" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-secondary/40">
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Elena Vance</span>
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Lead Road Analyst</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Settings Content -->
+      <main id="settings-main" class="flex-1 p-gutter-md sm:p-gutter-lg xl:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Header & Prototype State Switcher -->
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md animate-enter">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface" data-design-text-token="display-lg">Settings</h1>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container/40 text-on-warning-container border border-warning/30 font-mono text-mono-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                <span>LOCAL CONFIG · NO AUTH</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-2xl" data-design-text-token="body-md">
+              Configure the FastAPI inference endpoint, YOLOv8 detection thresholds, browser-local storage, and interface preferences.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div role="group" aria-label="Settings state preview" class="inline-flex flex-wrap items-center rounded bg-surface-container-low border border-outline-variant p-0.5 gap-0.5">
+              <button type="button" data-state-btn="default" class="px-2.5 py-1 rounded font-label text-label-sm bg-primary-container text-on-primary-container transition-colors">Default</button>
+              <button type="button" data-state-btn="testing" class="px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">Testing</button>
+              <button type="button" data-state-btn="connected" class="px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">Connected</button>
+              <button type="button" data-state-btn="error" class="px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">Error</button>
+              <button type="button" data-state-btn="saved" class="px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">Saved</button>
+            </div>
+            <button id="reset-all-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40 transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span>Reset All</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Honest Prototype Banner -->
+        <div role="note" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-warning shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Preferences are saved locally in browser <code class="font-mono text-mono-sm text-secondary">localStorage</code>. No cloud sync or user authentication backend is connected.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-outline">Target: FastAPI + YOLOv8</span>
+        </div>
+
+        <!-- Settings Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- 1. Backend API Configuration (7 cols) -->
+          <article data-setting-card="backend api url health endpoint connection" class="lg:col-span-7 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Backend API Configuration</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">FastAPI base URL used for YOLOv8 detection and health checks</p>
+                </div>
+                <span id="api-status-badge" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
+                  <span id="api-status-dot" class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+                  <span id="api-status-label">Disconnected</span>
+                </span>
+              </header>
+
+              <div id="api-validation-alert" hidden role="alert" class="rounded bg-error-container/50 border border-error/40 px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs text-body-sm text-on-error-container">
+                <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+                <span id="api-validation-msg">Enter a valid HTTP or HTTPS base URL (e.g. http://127.0.0.1:8000).</span>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">API Base URL</span>
+                <input id="api-url-input" type="url" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000" class="w-full rounded bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Default: <code class="font-mono text-mono-sm text-secondary">http://127.0.0.1:8000</code> · Expects <code class="font-mono text-mono-sm">GET /health</code> &amp; <code class="font-mono text-mono-sm">POST /detect</code></span>
+              </label>
+
+              <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-outline uppercase">GET /health Endpoint Status</span>
+                  <span id="health-status-text" class="font-mono text-mono-md text-on-surface-variant">Not tested · Local mode</span>
+                </div>
+                <button id="test-conn-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-lg border border-outline-variant hover:border-secondary/40 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">network_check</span>
+                  <span id="test-conn-label" data-design-text-token="label-lg">Test Connection</span>
+                </button>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button id="clear-api-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-error hover:border-error/40 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors">
+                Clear Configuration
+              </button>
+              <button id="save-api-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg border border-primary/25 hover:bg-primary-container/90 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">save</span>
+                <span data-design-text-token="label-lg">Save Configuration</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2. YOLOv8 Model Information (5 cols) -->
+          <article data-setting-card="yolov8 model information architecture classes confidence" class="lg:col-span-5 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">YOLOv8 Model Info</h2>
+                <span id="model-source-badge" class="px-2 py-0.5 rounded bg-warning-container/40 text-on-warning-container font-mono text-mono-sm">SAMPLE PREVIEW</span>
+              </header>
+              <p class="font-body text-body-sm text-on-surface-variant">Populates live from <code class="font-mono text-mono-sm text-secondary">GET /model_info</code> when the FastAPI backend is connected.</p>
+
+              <dl class="divide-y divide-outline-variant">
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant">Model Name</dt>
+                  <dd id="model-name-val" class="font-mono text-mono-md text-secondary">yolov8m-pothole (sample)</dd>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant">Model Type</dt>
+                  <dd id="model-type-val" class="font-mono text-mono-md text-on-surface">Object Detection · PyTorch</dd>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant">Model Status</dt>
+                  <dd id="model-status-val" class="font-mono text-mono-sm text-outline">Awaiting /model_info</dd>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant">Confidence Threshold</dt>
+                  <dd id="model-conf-val" class="font-mono text-mono-md text-on-surface tabular-nums">0.50</dd>
+                </div>
+                <div class="pt-2 flex flex-col gap-1.5">
+                  <dt class="font-body text-body-sm text-on-surface-variant">Supported Detection Classes (Sample)</dt>
+                  <dd id="model-classes-val" class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface">pothole</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface">alligator_crack</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface">surface_spall</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 3. Detection Preferences (6 cols) -->
+          <article data-setting-card="detection preferences confidence threshold formats preview" class="lg:col-span-6 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Detection Preferences</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Inference threshold and upload constraints for AI Detection Studio</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="conf-slider" class="font-label text-label-lg text-on-surface">Confidence Threshold</label>
+                  <span id="conf-readout" class="font-mono text-mono-md text-secondary tabular-nums">0.50</span>
+                </div>
+                <input id="conf-slider" type="range" min="0.10" max="0.95" step="0.05" value="0.50" class="w-full accent-secondary cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <div class="flex justify-between font-mono text-mono-sm text-outline">
+                  <span>0.10 (High Recall)</span>
+                  <span>0.95 (Strict)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="preview-pref" class="font-label text-label-sm text-outline">Default Image Preview Mode</label>
+                <select id="preview-pref" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="side_by_side">Side-by-Side (Original + Annotated)</option>
+                  <option value="annotated_only">Annotated Frame First</option>
+                </select>
+              </div>
+
+              <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">JPG</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">JPEG</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">PNG</span>
+                </div>
+                <span class="font-mono text-mono-sm text-outline">Max Upload: 25 MB</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button id="reset-pref-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm border border-outline-variant hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                Reset Preferences
+              </button>
+              <button id="save-pref-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-sm border border-primary/25 hover:bg-primary-container/90 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                Save Preferences
+              </button>
+            </footer>
+          </article>
+
+          <!-- 4. Storage Settings (6 cols) -->
+          <article data-setting-card="storage localstorage browser history records clear" class="lg:col-span-6 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Storage Settings</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Browser-local persistence for prototype records</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-outline">LOCAL ONLY</span>
+              </header>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-outline uppercase">LocalStorage Used</span>
+                  <span id="storage-bytes-val" class="font-display text-headline-md text-secondary tabular-nums">0.0 KB</span>
+                </div>
+                <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-0.5">
+                  <span class="font-label text-label-sm text-outline uppercase">Saved Records</span>
+                  <span id="storage-records-val" class="font-display text-headline-md text-on-surface tabular-nums">0 records</span>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Browser <code class="font-mono text-mono-sm text-secondary">localStorage</code> is device-only and is not a cloud database. Clearing browser data removes locally saved detections and reports.
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-end pt-gutter-sm border-t border-outline-variant">
+              <button id="clear-storage-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-error-container/50 text-on-error-container font-label text-label-sm border border-error/40 hover:bg-error-container/70 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+                <span>Clear Local History</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 5. Appearance Settings (6 cols) -->
+          <article data-setting-card="appearance theme layout density animation reduced motion" class="lg:col-span-6 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <header>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Appearance Settings</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Customize dashboard density and motion accessibility</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <label for="theme-select" class="font-label text-label-sm text-outline">Theme</label>
+                <select id="theme-select" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="dark_navy">Dark Navy (Default)</option>
+                  <option value="charcoal_high">Charcoal High-Contrast</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="density-select" class="font-label text-label-sm text-outline">Layout Density</label>
+                <select id="density-select" class="rounded bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="comfortable">Comfortable</option>
+                  <option value="compact">Compact</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col divide-y divide-outline-variant">
+              <label class="py-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer">
+                <span class="flex flex-col">
+                  <span class="font-label text-label-lg text-on-surface">Interface Animations</span>
+                  <span class="font-body text-body-sm text-outline">Smooth panel transitions and hover feedback</span>
+                </span>
+                <input id="anim-toggle" type="checkbox" checked class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-secondary">
+              </label>
+
+              <label class="py-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer">
+                <span class="flex flex-col">
+                  <span class="font-label text-label-lg text-on-surface">Reduced Motion Accessibility</span>
+                  <span class="font-body text-body-sm text-outline">Minimize non-essential motion across screens</span>
+                </span>
+                <input id="reduced-motion-toggle" type="checkbox" class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-secondary">
+              </label>
+            </div>
+          </article>
+
+          <!-- 6. System Information (6 cols) -->
+          <article data-setting-card="system information version react vite fastapi opencv yolov8" class="lg:col-span-6 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <header>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">System Information</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Planned architecture stack and active API routes</p>
+            </header>
+
+            <dl class="divide-y divide-outline-variant">
+              <div class="py-2 flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Application Name</dt>
+                <dd class="font-title text-title-md text-on-surface">Smart Road Intelligence</dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Application Version</dt>
+                <dd class="font-mono text-mono-md text-secondary">v0.8.4-prototype</dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Frontend Stack</dt>
+                <dd class="font-mono text-mono-sm text-on-surface">React + Vite (planned)</dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Backend &amp; Vision</dt>
+                <dd class="font-mono text-mono-sm text-on-surface">FastAPI · OpenCV · YOLOv8</dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">API Endpoints</dt>
+                <dd class="font-mono text-mono-sm text-outline text-right">/health, /model_info, /detect</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 7. Account & Security (12 cols) -->
+          <article data-setting-card="account security profile session logout" class="lg:col-span-12 rounded-md bg-surface-container/90 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md hover:border-secondary/40 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw53-s72WQ0N6Vw8g6e4GdjOiG_7OuLJ1h291of33aPKYsOvOFlbQAohJ1qYXltGUR03-ZCS58Frjl9nDdiq0pRUFU8mbfhxU-PcKO1QNrifs33FkVEkC2TqLOkoLh4ALJNzfYYWq4VFWTCR6MC3rLbAIkn8wEr5RdbfQf6OL3JrKLUc1FjpvyBYiXClhWGbLuVf9k2A0HrT_HCrBr8XmFiUZilw9rm_ATmTxIY01Vba1AjNTC3JuUvQ" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover border border-secondary/40 shrink-0">
+              <div class="flex flex-col gap-0.5">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-on-surface">Elena Vance</h2>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-outline">PLACEHOLDER PROFILE</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Lead Road Analyst · Local Browser Session (No authentication backend connected)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-outline">Session: Local Prototype</span>
+              <button id="logout-placeholder-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant hover:border-secondary/40 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                <span>Sign Out (Placeholder)</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-scrim/75 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[24px] text-warning" aria-hidden="true">warning</span>
+        <h2 id="confirm-title" class="font-headline text-headline-md text-on-surface">Confirm Action</h2>
+      </div>
+      <p id="confirm-desc" class="font-body text-body-sm text-on-surface-variant">Are you sure you want to proceed?</p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button id="confirm-cancel-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-sm border border-error/40">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="settings-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 rounded-md bg-surface-container-high border border-secondary/40 px-gutter-md py-gutter-sm flex items-center gap-gutter-sm shadow-xl">
+    <span id="settings-toast-icon" class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+    <span id="settings-toast-msg" class="font-body text-body-sm text-on-surface">Configuration saved.</span>
+  </div>
+
+  <script>
+    (function () {
+      const SETTINGS_KEY = 'sri_settings_v1';
+      const DEFAULT_SETTINGS = {
+        apiUrl: 'http://127.0.0.1:8000',
+        confidence: 0.50,
+        previewMode: 'side_by_side',
+        theme: 'dark_navy',
+        density: 'comfortable',
+        animations: true,
+        reducedMotion: false
+      };
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('sidebar-toggle')?.addEventListener('click', () => sidebar.classList.toggle('sidebar-collapsed'));
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        sidebar.classList.remove('hidden');
+        sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'flex');
+        backdrop.removeAttribute('hidden');
+      });
+      backdrop?.addEventListener('click', () => {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
+        backdrop.setAttribute('hidden', '');
+      });
+
+      const toast = document.getElementById('settings-toast');
+      const toastMsg = document.getElementById('settings-toast-msg');
+      const toastIcon = document.getElementById('settings-toast-icon');
+      let toastTimer;
+      function showToast(msg, tone = 'info') {
+        clearTimeout(toastTimer);
+        toastMsg.textContent = msg;
+        toastIcon.textContent = tone === 'error' ? 'error' : tone === 'success' ? 'check_circle' : 'info';
+        toastIcon.className = 'material-symbols-outlined text-[18px] ' + (tone === 'error' ? 'text-error' : tone === 'success' ? 'text-success' : 'text-secondary');
+        toast.removeAttribute('hidden');
+        toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 3200);
+      }
+
+      const apiUrlInput = document.getElementById('api-url-input');
+      const apiAlert = document.getElementById('api-validation-alert');
+      const apiAlertMsg = document.getElementById('api-validation-msg');
+      const apiBadge = document.getElementById('api-status-badge');
+      const apiDot = document.getElementById('api-status-dot');
+      const apiLabel = document.getElementById('api-status-label');
+      const healthText = document.getElementById('health-status-text');
+      const navBadge = document.getElementById('nav-api-badge');
+      const navDot = document.getElementById('nav-api-dot');
+      const navText = document.getElementById('nav-api-text');
+
+      const confSlider = document.getElementById('conf-slider');
+      const confReadout = document.getElementById('conf-readout');
+      const modelConfVal = document.getElementById('model-conf-val');
+      const previewPref = document.getElementById('preview-pref');
+      const themeSelect = document.getElementById('theme-select');
+      const densitySelect = document.getElementById('density-select');
+      const animToggle = document.getElementById('anim-toggle');
+      const reducedToggle = document.getElementById('reduced-motion-toggle');
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+        } catch { return { ...DEFAULT_SETTINGS }; }
+      }
+
+      let settings = loadSettings();
+
+      function applySettingsToDOM() {
+        apiUrlInput.value = settings.apiUrl;
+        confSlider.value = settings.confidence.toFixed(2);
+        confReadout.textContent = settings.confidence.toFixed(2);
+        modelConfVal.textContent = settings.confidence.toFixed(2);
+        previewPref.value = settings.previewMode;
+        themeSelect.value = settings.theme;
+        densitySelect.value = settings.density;
+        animToggle.checked = settings.animations;
+        reducedToggle.checked = settings.reducedMotion;
+        refreshStorageStats();
+      }
+
+      function saveSettings(msg) {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        refreshStorageStats();
+        if (msg) showToast(msg, 'success');
+      }
+
+      function refreshStorageStats() {
+        let bytes = 0;
+        let records = 0;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('sri_')) {
+              const v = localStorage.getItem(k) || '';
+              bytes += k.length + v.length;
+              if (k === 'sri_detection_history_v1' || k === 'sri_location_reports_v1') {
+                try { const arr = JSON.parse(v); if (Array.isArray(arr)) records += arr.length; } catch {}
+              }
+            }
+          }
+        } catch {}
+        document.getElementById('storage-bytes-val').textContent = (bytes / 1024).toFixed(1) + ' KB';
+        document.getElementById('storage-records-val').textContent = records + ' record' + (records === 1 ? '' : 's');
+      }
+
+      function setConnState(state, detail) {
+        if (state === 'testing') {
+          apiBadge.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-warning-container/50 text-on-warning-container border border-warning/40 font-label text-label-sm';
+          apiDot.className = 'w-2 h-2 rounded-full bg-warning animate-pulse';
+          apiLabel.textContent = 'Testing...';
+          healthText.textContent = detail || 'Requesting GET /health...';
+          navBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container/50 text-on-warning-container border border-warning/40';
+          navDot.className = 'w-2 h-2 rounded-full bg-warning shrink-0';
+          navText.textContent = 'Testing API...';
+        } else if (state === 'connected') {
+          apiBadge.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container/60 text-on-success-container border border-success/40 font-label text-label-sm';
+          apiDot.className = 'w-2 h-2 rounded-full bg-success';
+          apiLabel.textContent = 'Connected';
+          healthText.textContent = detail || 'GET /health · 200 OK';
+          navBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container/60 text-on-success-container border border-success/40';
+          navDot.className = 'w-2 h-2 rounded-full bg-success shrink-0';
+          navText.textContent = 'API Connected';
+        } else {
+          apiBadge.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm';
+          apiDot.className = 'w-2 h-2 rounded-full bg-outline';
+          apiLabel.textContent = 'Disconnected';
+          healthText.textContent = detail || 'Unreachable · Local mode active';
+          navBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant';
+          navDot.className = 'w-2 h-2 rounded-full bg-outline shrink-0';
+          navText.textContent = 'API Disconnected · Local';
+        }
+      }
+
+      function validateApiUrl(val) {
+        try {
+          const u = new URL(val.trim());
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch { return false; }
+      }
+
+      document.getElementById('save-api-btn')?.addEventListener('click', () => {
+        const val = apiUrlInput.value.trim();
+        if (!validateApiUrl(val)) {
+          apiAlert.removeAttribute('hidden');
+          apiAlertMsg.textContent = 'Invalid URL. Enter an HTTP or HTTPS FastAPI base URL (e.g. http://127.0.0.1:8000).';
+          showToast('Invalid API URL.', 'error');
+          return;
+        }
+        apiAlert.setAttribute('hidden', '');
+        settings.apiUrl = val.replace(/\/+$/, '');
+        saveSettings('Backend API configuration saved locally.');
+      });
+
+      document.getElementById('clear-api-btn')?.addEventListener('click', () => {
+        apiAlert.setAttribute('hidden', '');
+        settings.apiUrl = DEFAULT_SETTINGS.apiUrl;
+        apiUrlInput.value = settings.apiUrl;
+        setConnState('disconnected', 'Cleared · Reset to default URL');
+        saveSettings('API configuration reset to default.');
+      });
+
+      document.getElementById('test-conn-btn')?.addEventListener('click', async () => {
+        const val = apiUrlInput.value.trim().replace(/\/+$/, '');
+        if (!validateApiUrl(val)) {
+          apiAlert.removeAttribute('hidden');
+          apiAlertMsg.textContent = 'Enter a valid URL before testing GET /health.';
+          return;
+        }
+        apiAlert.setAttribute('hidden', '');
+        setConnState('testing', 'Requesting ' + val + '/health...');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+          const res = await fetch(val + '/health', { signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            setConnState('connected', 'GET /health · HTTP ' + res.status + ' OK');
+            showToast('FastAPI backend reachable.', 'success');
+          } else {
+            setConnState('disconnected', 'GET /health returned HTTP ' + res.status);
+            showToast('Backend returned HTTP ' + res.status, 'error');
+          }
+        } catch {
+          clearTimeout(timer);
+          setConnState('disconnected', 'Disconnected · Unable to reach ' + val + '/health');
+          showToast('Backend unreachable. Using local mode.', 'info');
+        }
+      });
+
+      confSlider?.addEventListener('input', () => {
+        const v = parseFloat(confSlider.value).toFixed(2);
+        confReadout.textContent = v;
+        modelConfVal.textContent = v;
+      });
+
+      document.getElementById('save-pref-btn')?.addEventListener('click', () => {
+        settings.confidence = parseFloat(confSlider.value);
+        settings.previewMode = previewPref.value;
+        saveSettings('Detection preferences saved.');
+      });
+
+      document.getElementById('reset-pref-btn')?.addEventListener('click', () => {
+        settings.confidence = DEFAULT_SETTINGS.confidence;
+        settings.previewMode = DEFAULT_SETTINGS.previewMode;
+        applySettingsToDOM();
+        saveSettings('Detection preferences reset to defaults.');
+      });
+
+      [themeSelect, densitySelect, animToggle, reducedToggle].forEach((el) => {
+        el?.addEventListener('change', () => {
+          settings.theme = themeSelect.value;
+          settings.density = densitySelect.value;
+          settings.animations = animToggle.checked;
+          settings.reducedMotion = reducedToggle.checked;
+          saveSettings('Appearance preference updated.');
+        });
+      });
+
+      const confirmModal = document.getElementById('confirm-modal');
+      const confirmTitle = document.getElementById('confirm-title');
+      const confirmDesc = document.getElementById('confirm-desc');
+      let pendingAction = null;
+
+      function openConfirm(title, desc, fn) {
+        confirmTitle.textContent = title;
+        confirmDesc.textContent = desc;
+        pendingAction = fn;
+        confirmModal.removeAttribute('hidden');
+      }
+      document.getElementById('confirm-cancel-btn')?.addEventListener('click', () => confirmModal.setAttribute('hidden', ''));
+      document.getElementById('confirm-ok-btn')?.addEventListener('click', () => {
+        confirmModal.setAttribute('hidden', '');
+        if (pendingAction) pendingAction();
+        pendingAction = null;
+      });
+
+      document.getElementById('clear-storage-btn')?.addEventListener('click', () => {
+        openConfirm('Clear Local History', 'Remove locally saved detection history and location reports from browser localStorage? This cannot be undone.', () => {
+          localStorage.removeItem('sri_detection_history_v1');
+          localStorage.removeItem('sri_location_reports_v1');
+          refreshStorageStats();
+          showToast('Local detection history cleared.', 'success');
+        });
+      });
+
+      document.getElementById('reset-all-btn')?.addEventListener('click', () => {
+        openConfirm('Reset All Settings', 'Restore default FastAPI URL, confidence threshold, and appearance preferences?', () => {
+          settings = { ...DEFAULT_SETTINGS };
+          applySettingsToDOM();
+          setConnState('disconnected', 'Reset to default · Local mode');
+          saveSettings('All settings restored to defaults.');
+        });
+      });
+
+      document.getElementById('logout-placeholder-btn')?.addEventListener('click', () => {
+        showToast('Placeholder only — no authentication backend is connected.', 'info');
+      });
+      document.getElementById('nav-notif-btn')?.addEventListener('click', () => {
+        showToast('No new system alerts.', 'info');
+      });
+
+      document.getElementById('navbar-search')?.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('[data-setting-card]').forEach((card) => {
+          const hay = (card.getAttribute('data-setting-card') + ' ' + card.textContent).toLowerCase();
+          card.classList.toggle('hidden', Boolean(q && !hay.includes(q)));
+        });
+      });
+
+      document.querySelectorAll('[data-state-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-state-btn]').forEach((b) => {
+            b.className = 'px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors';
+          });
+          btn.className = 'px-2.5 py-1 rounded font-label text-label-sm bg-primary-container text-on-primary-container transition-colors';
+          const st = btn.getAttribute('data-state-btn');
+          apiAlert.setAttribute('hidden', '');
+          if (st === 'testing') setConnState('testing', 'Requesting GET /health...');
+          else if (st === 'connected') setConnState('connected', 'Preview state · Simulated Connected UI');
+          else if (st === 'error') {
+            setConnState('disconnected', 'Validation error');
+            apiAlert.removeAttribute('hidden');
+            apiAlertMsg.textContent = 'Invalid URL format. Expected http:// or https:// base URL.';
+          } else if (st === 'saved') {
+            setConnState('disconnected', 'Saved locally · Ready to test');
+            showToast('Configuration saved to browser localStorage.', 'success');
+          } else {
+            setConnState('disconnected', 'Not tested · Local mode');
+          }
+        });
+      });
+
+      applySettingsToDOM();
+      setConnState('disconnected', 'Not tested · Local mode');
+    })();
+  </script>
+
+
+</body></html>
